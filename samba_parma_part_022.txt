@@ -1,0 +1,3793 @@
+_callback: SacuvajFirmu(idfirme)
+{
+	new dFile[128];
+	format(dFile, sizeof(dFile),"firme/Firma_%d.ini",idfirme);
+	new INI:File = INI_Open(dFile);
+	INI_WriteInt( File, "ImaVlasnika",FI[idfirme][fImaVlasnika ]);
+	INI_WriteString(File,"Vlasnik",FI[idfirme][fVlasnik ]);
+	INI_WriteInt( File, "Vrsta",FI[idfirme][fVrsta ]);
+	INI_WriteString(File,"Naziv",FI[idfirme][fNaziv ]);
+	INI_WriteString(File,"Iznuda",FI[idfirme][fIznuda ]);
+	INI_WriteFloat(File,"UlazX",FI[idfirme][fUlazX ]);
+	INI_WriteFloat(File,"UlazY",FI[idfirme][fUlazY ]);
+	INI_WriteFloat(File,"UlazZ",FI[idfirme][fUlazZ ]);
+	INI_WriteFloat(File,"IzlazX",FI[idfirme][fIzlazX ]);
+	INI_WriteFloat(File,"IzlazY",FI[idfirme][fIzlazY ]);
+	INI_WriteFloat(File,"IzlazZ",FI[idfirme][fIzlazZ ]);
+	INI_WriteInt( File, "Level",FI[idfirme][fLevel ]);
+	INI_WriteInt( File, "Cena",FI[idfirme][fCena ]);
+	INI_WriteInt( File, "Kasa",FI[idfirme][fKasa ]);
+	INI_WriteInt( File, "Int",FI[idfirme][fInt ]);
+	INI_WriteInt( File, "Zatvoreno",FI[idfirme][fZatvoreno ]);
+	INI_WriteInt( File, "Proizvodi",FI[idfirme][fProizvodi ]);
+	INI_WriteInt( File, "MaxProizvodi",FI[idfirme][fMaxProizvodi ]);
+	INI_WriteInt( File, "VW",FI[idfirme][fVW ]);
+	INI_WriteInt( File, "Postavljena",FI[idfirme][fPostavljena ]);
+	INI_WriteInt( File, "Neakt",FI[idfirme][fNeakt ]);
+	INI_Close(File);
+	return true;
+}
+
+_callback: SacuvajGraffit(idgrafa)
+{
+    new dFile[128];
+	format(dFile, sizeof(dFile),"graffiti/Graffit_%d.ini",idgrafa);
+	new INI:File = INI_Open(dFile);
+	INI_WriteFloat(File,"gGraffitX",GI[idgrafa][gGraffitX ]);
+	INI_WriteFloat(File,"gGraffitY",GI[idgrafa][gGraffitY ]);
+	INI_WriteFloat(File,"gGraffitZ",GI[idgrafa][gGraffitZ ]);
+	INI_WriteFloat(File,"gRotX",GI[idgrafa][gRotX ]);
+	INI_WriteFloat(File,"gRotY",GI[idgrafa][gRotY ]);
+	INI_WriteFloat(File,"gRotZ",GI[idgrafa][gRotZ ]);
+	INI_WriteInt( File, "gPostavljen",GI[idgrafa][gPostavljen ]);
+	INI_WriteString(File,"gText",GI[idgrafa][gText ]);
+	INI_Close(File);
+	return true;
+}
+
+_callback: SacuvajAtm(idatma)
+{
+	new dFile[128];
+	format(dFile, sizeof(dFile),"atmovi/ATM_%d.ini",idatma);
+	new INI:File = INI_Open(dFile);
+	INI_WriteFloat(File,"aAtmX",AI[idatma][aAtmX ]);
+	INI_WriteFloat(File,"aAtmY",AI[idatma][aAtmY ]);
+	INI_WriteFloat(File,"aAtmZ",AI[idatma][aAtmZ ]);
+	INI_WriteFloat(File,"aRotX",AI[idatma][aRotX ]);
+	INI_WriteFloat(File,"aRotY",AI[idatma][aRotY ]);
+	INI_WriteFloat(File,"aRotZ",AI[idatma][aRotZ ]);
+	INI_WriteInt( File, "aPostavljen",AI[idatma][aPostavljen ]);
+	INI_Close(File);
+	return true;
+}
+
+_callback: SacuvajJukebox(idatma)
+{
+	new dFile[128];
+	format(dFile, sizeof(dFile),"jukeboxovi/Jukebox_%d.ini",idatma);
+	new INI:File = INI_Open(dFile);
+	INI_WriteFloat(File,"jAtmX",JUI[idatma][jAtmX ]);
+	INI_WriteFloat(File,"jAtmY",JUI[idatma][jAtmY ]);
+	INI_WriteFloat(File,"jAtmZ",JUI[idatma][jAtmZ ]);
+	INI_WriteFloat(File,"jRotX",JUI[idatma][jRotX ]);
+	INI_WriteFloat(File,"jRotY",JUI[idatma][jRotY ]);
+	INI_WriteFloat(File,"jRotZ",JUI[idatma][jRotZ ]);
+	INI_WriteInt( File, "jPostavljen",JUI[idatma][jPostavljen ]);
+	INI_Close(File);
+	return true;
+}
+
+_callback: SacuvajKontejner(idatma)
+{
+	new dFile[128];
+	format(dFile, sizeof(dFile),"Kontejneri/Kontejner_%d.ini",idatma);
+	new INI:File = INI_Open(dFile);
+	INI_WriteFloat(File,"kKoX",KO[idatma][kKoX ]);
+	INI_WriteFloat(File,"kKoY",KO[idatma][kKoY ]);
+	INI_WriteFloat(File,"kKoZ",KO[idatma][kKoZ ]);
+	INI_WriteFloat(File,"kRotX",KO[idatma][kRotX ]);
+	INI_WriteFloat(File,"kRotY",KO[idatma][kRotY ]);
+	INI_WriteFloat(File,"kRotZ",KO[idatma][kRotZ ]);
+	INI_WriteInt( File, "kPostavljen",KO[idatma][kPostavljen ]);
+	INI_WriteInt( File, "kVrsta",KO[idatma][kVrsta ]);
+	INI_Close(File);
+	return true;
+}
+
+_callback: SacuvajVozilo(idvozila)
+{
+    new dFile[128];
+	format(dFile, sizeof(dFile),"vozila/Vozilo_%d.ini",idvozila);
+	new INI:File = INI_Open(dFile);
+	INI_WriteInt( File, "cVehID",CI[idvozila][cVehID ]);
+    INI_WriteInt( File, "cModel",CI[idvozila][cModel ]);
+	INI_WriteFloat(File,"cPosX",CI[idvozila][cPosX ]);
+	INI_WriteFloat(File,"cPosY",CI[idvozila][cPosY ]);
+	INI_WriteFloat(File,"cPosZ",CI[idvozila][cPosZ ]);
+	INI_WriteFloat(File,"cAngle",CI[idvozila][cAngle ]);
+	INI_WriteInt( File, "cBoja1",CI[idvozila][cBoja1 ]);
+	INI_WriteInt( File, "cBoja2",CI[idvozila][cBoja2 ]);
+	INI_WriteString(File,"cVlasnik",CI[idvozila][cVlasnik ]);
+	INI_WriteString(File,"cIme",CI[idvozila][cIme ]);
+	INI_WriteInt( File, "cCena",CI[idvozila][cCena ]);
+	INI_WriteString(File,"cTablice",CI[idvozila][cTablice ]);
+	INI_WriteInt( File, "cRegistrovan",CI[idvozila][cRegistrovan ]);
+	INI_WriteInt( File, "cRegVreme",CI[idvozila][cRegVreme ]);
+	INI_WriteInt( File, "cKupljen",CI[idvozila][cKupljen ]);
+	INI_WriteInt( File, "cZakljucan",CI[idvozila][cZakljucan ]);
+	INI_WriteInt( File, "cPostavljen",CI[idvozila][cPostavljen ]);
+	INI_WriteInt( File, "cDroga",CI[idvozila][cDroga ]);
+	INI_WriteInt( File, "cGun1",CI[idvozila][cGun1 ]);
+	INI_WriteInt( File, "cAmmo1",CI[idvozila][cAmmo1 ]);
+	INI_WriteInt( File, "cGun2",CI[idvozila][cGun2 ]);
+	INI_WriteInt( File, "cAmmo2",CI[idvozila][cAmmo2 ]);
+	INI_WriteInt( File, "cGun3",CI[idvozila][cGun3 ]);
+	INI_WriteInt( File, "cAmmo3",CI[idvozila][cAmmo3 ]);
+	INI_WriteInt( File, "cNovac",CI[idvozila][cNovac ]);
+	INI_WriteInt( File, "cMats",CI[idvozila][cMats ]);
+	INI_WriteInt( File, "cVW",CI[idvozila][cVW ]);
+	INI_WriteInt( File, "cZaplenjen",CI[idvozila][cZaplenjen ]);
+	INI_WriteInt( File, "cNeakt",CI[idvozila][cNeakt ]);
+	INI_WriteInt( File, "cmod1",CI[idvozila][cmod1 ]);
+	INI_WriteInt( File, "cmod2",CI[idvozila][cmod2 ]);
+	INI_WriteInt( File, "cmod3",CI[idvozila][cmod3 ]);
+	INI_WriteInt( File, "cmod4",CI[idvozila][cmod4 ]);
+	INI_WriteInt( File, "cmod5",CI[idvozila][cmod5 ]);
+	INI_WriteInt( File, "cmod6",CI[idvozila][cmod6 ]);
+	INI_WriteInt( File, "cmod7",CI[idvozila][cmod7 ]);
+	INI_WriteInt( File, "cmod8",CI[idvozila][cmod8 ]);
+	INI_WriteInt( File, "cmod9",CI[idvozila][cmod9 ]);
+	INI_WriteInt( File, "cmod10",CI[idvozila][cmod10 ]);
+	INI_WriteInt( File, "cmod11",CI[idvozila][cmod11 ]);
+	INI_WriteInt( File, "cmod12",CI[idvozila][cmod12 ]);
+	INI_WriteInt( File, "cmod13",CI[idvozila][cmod13 ]);
+	INI_WriteInt( File, "cmod14",CI[idvozila][cmod14 ]);
+	INI_WriteInt( File, "cmod15",CI[idvozila][cmod15 ]);
+	INI_WriteInt( File, "cmod16",CI[idvozila][cmod16 ]);
+	INI_WriteInt( File, "cmod17",CI[idvozila][cmod17 ]);
+	INI_WriteInt( File, "cPaintJob",CI[idvozila][cmod17 ]);
+	INI_WriteInt( File, "cParking",CI[idvozila][cParking ]);
+	INI_WriteInt( File, "cObrisan",CI[idvozila][cObrisan ]);
+	INI_WriteInt( File, "cPlin",CI[idvozila][cPlin ]);
+	INI_Close(File);
+	return true;
+}
+
+_callback: SacuvajBarikadu(idbar)
+{
+	new dFile[128];
+	format(dFile, sizeof(dFile),"barikade/Barikada_%d.ini",idbar);
+	new INI:File = INI_Open(dFile);
+	INI_WriteFloat(File,"baBarX",BA[idbar][baBarX ]);
+	INI_WriteFloat(File,"baBarY",BA[idbar][baBarY ]);
+	INI_WriteFloat(File,"baBarZ",BA[idbar][baBarZ ]);
+	INI_WriteFloat(File,"baRotX",BA[idbar][baRotX ]);
+	INI_WriteFloat(File,"baRotY",BA[idbar][baRotY ]);
+	INI_WriteFloat(File,"baRotZ",BA[idbar][baRotZ ]);
+	INI_WriteInt( File, "baPostavljen",BA[idbar][baPostavljen ]);
+	INI_Close(File);
+	return true;
+}
+
+_callback: SacuvajCunj(idcunj)
+{
+	new dFile[128];
+	format(dFile, sizeof(dFile),"cunjevi/Cunj_%d.ini",idcunj);
+	new INI:File = INI_Open(dFile);
+	INI_WriteFloat(File,"caBarX",CA[idcunj][caBarX ]);
+	INI_WriteFloat(File,"caBarY",CA[idcunj][caBarY ]);
+	INI_WriteFloat(File,"caBarZ",CA[idcunj][caBarZ ]);
+	INI_WriteFloat(File,"caRotX",CA[idcunj][caRotX ]);
+	INI_WriteFloat(File,"caRotY",CA[idcunj][caRotY ]);
+	INI_WriteFloat(File,"caRotZ",CA[idcunj][caRotZ ]);
+	INI_WriteInt( File, "caPostavljen",CA[idcunj][caPostavljen ]);
+	INI_Close(File);
+	return true;
+}
+
+_callback: SacuvajSpike(idspikea)
+{
+	new dFile[128];
+	format(dFile, sizeof(dFile),"spikeovi/Spike_%d.ini",idspikea);
+	new INI:File = INI_Open(dFile);
+	INI_WriteFloat(File,"spSpikeX",SPI[idspikea][spSpikeX ]);
+	INI_WriteFloat(File,"spSpikeY",SPI[idspikea][spSpikeY ]);
+	INI_WriteFloat(File,"spSpikeZ",SPI[idspikea][spSpikeZ ]);
+	INI_WriteFloat(File,"spRotX",SPI[idspikea][spRotX ]);
+	INI_WriteFloat(File,"spRotY",SPI[idspikea][spRotY ]);
+	INI_WriteFloat(File,"spRotZ",SPI[idspikea][spRotZ ]);
+	INI_WriteInt( File, "spPostavljen",SPI[idspikea][spPostavljen ]);
+	INI_Close(File);
+	return true;
+}
+
+_callback: SacuvajDrvo(iddrv)
+{
+	new dFile[128];
+	format(dFile, sizeof(dFile),"drvece/Drvo_%d.ini",iddrv);
+	new INI:File = INI_Open(dFile);
+	INI_WriteFloat(File,"dDrvoX",DI[iddrv][dDrvoX ]);
+	INI_WriteFloat(File,"dDrvoY",DI[iddrv][dDrvoY ]);
+	INI_WriteFloat(File,"dDrvoZ",DI[iddrv][dDrvoZ ]);
+	INI_WriteInt( File, "dVrsta",DI[iddrv][dVrsta ]);
+	INI_WriteInt( File, "dRast",DI[iddrv][dRast ]);
+	INI_WriteInt( File, "dRastVoca",DI[iddrv][dRastVoca ]);
+	INI_WriteInt( File, "dPostavljeno",DI[iddrv][dPostavljeno ]);
+	INI_WriteInt( File, "dIDImanja",DI[iddrv][dIDImanja ]);
+	INI_Close(File);
+	return true;
+}
+
+_callback: SacuvajUlicu(idulice)
+{
+    new dFile[128];
+	format(dFile, sizeof(dFile),"ulice/Ulica_%d.ini",idulice);
+	new INI:File = INI_Open(dFile);
+	INI_WriteFloat(File,"uUlicaX",UI[idulice][uUlicaX ]);
+	INI_WriteFloat(File,"uUlicaY",UI[idulice][uUlicaY ]);
+	INI_WriteFloat(File,"uUlicaZ",UI[idulice][uUlicaZ ]);
+	INI_WriteInt( File, "uPostavljena",UI[idulice][uPostavljena ]);
+	INI_WriteString(File,"uIme",UI[idulice][uIme ]);
+	INI_Close(File);
+	return true;
+}
+
+
+_callback: SacuvajBerzu()
+{
+	new INI:File = INI_Open("berza.ini" );
+	INI_SetTag(File, "Informacije" );
+	INI_WriteInt( File, "bDrugs",BI[bDrugs ]);
+	INI_WriteInt( File, "bMats",BI[bMats ]);
+	INI_Close(File);
+	return true;
+}
+
+_callback: SacuvajStatistiku()
+{
+    new INI:File = INI_Open("statistika.ini" );
+    INI_SetTag(File, "Informacije" );
+	INI_WriteInt( File, "ssRegistrovano",SS[ssRegistrovano ]);
+    INI_WriteInt( File, "ssBanovi",SS[ssBanovi ]);
+    INI_WriteInt( File, "ssKikovi",SS[ssKikovi ]);
+    INI_WriteInt( File, "ssAlcatraz",SS[ssAlcatraz ]);
+    INI_WriteInt( File, "ssJail",SS[ssJail ]);
+    INI_WriteInt( File, "ssMute",SS[ssMute ]);
+    INI_WriteInt( File, "ssEventi",SS[ssEventi ]);
+    INI_WriteInt( File, "ssUnbanovi",SS[ssUnbanovi ]);
+    INI_WriteInt( File, "ssNameovi",SS[ssNameovi ]);
+    INI_WriteInt( File, "ssDonacije",SS[ssDonacije ]);
+    INI_WriteInt( File, "ssWarnovi",SS[ssWarnovi ]);
+    INI_WriteInt( File, "ssRekord",SS[ssRekord ]);
+    INI_Close(File);
+	return true;
+}
+
+_callback: SacuvajSalonVozila(id)
+{
+    new dFile[128];
+	format(dFile, sizeof(dFile),"salonvozila_%d.ini",id);
+	new INI:File = INI_Open(dFile);
+	INI_WriteInt( File, "svLandstalker",SV[id][svLandstalker ]);
+	INI_WriteInt( File, "svBravura",SV[id][svBravura ]);
+	INI_WriteInt( File, "svBobcat",SV[id][svBobcat ]);
+	INI_WriteInt( File, "svSabre",SV[id][svSabre ]);
+	INI_WriteInt( File, "svGreenwood",SV[id][svGreenwood ]);
+	INI_WriteInt( File, "svBlista",SV[id][svBlista ]);
+	INI_WriteInt( File, "svFeltzer",SV[id][svFeltzer ]);
+	INI_WriteInt( File, "svYosemite",SV[id][svYosemite ]);
+	INI_WriteInt( File, "svTahoma",SV[id][svTahoma ]);
+	INI_WriteInt( File, "svBroadway",SV[id][svBroadway ]);
+	INI_WriteInt( File, "svBurrito",SV[id][svBurrito ]);
+	INI_WriteInt( File, "svRancher",SV[id][svRancher ]);
+	INI_WriteInt( File, "svMesa",SV[id][svMesa ]);
+	INI_WriteInt( File, "svAlpha",SV[id][svAlpha ]);
+	INI_Close(File);
+	return true;
+}
+
+_callback: SacuvajReaction()
+{
+	new INI:File = INI_Open("reaction.ini" );
+	INI_SetTag(File, "Informacije" );
+	INI_WriteInt( File, "rcTime",RC[rcTime ]);
+	INI_WriteString(File,"rcName",RC[rcName ]);
+	INI_Close(File);
+	return true;
+}
+
+_callback: SacuvajAdminmenu()
+{
+	new INI:File = INI_Open("adminmenu.ini" );
+	INI_SetTag(File, "Informacije" );
+	INI_WriteInt( File, "amRegistracija",AM[amRegistracija ]);
+	INI_WriteInt( File, "amKonekt",AM[amKonekt ]);
+	INI_WriteInt( File, "amTajmeri",AM[amTajmeri ]);
+	INI_WriteInt( File, "amWl",AM[amWl ]);
+	INI_WriteInt( File, "amAdvert",AM[amAdvert ]);
+	INI_WriteInt( File, "amRegLevel",AM[amRegLevel ]);
+	INI_WriteInt( File, "amRPTut",AM[amRPTut ]);
+	INI_WriteInt( File, "amBolest",AM[amBolest ]);
+	INI_WriteInt( File, "amCollide",AM[amCollide ]);
+	INI_WriteInt( File, "amNovac",AM[amNovac ]);
+	INI_WriteString(File,"amSPismo",AM[amSPismo ]);
+	INI_WriteInt( File, "amCProvera",AM[amCProvera ]);
+	INI_WriteInt( File, "amSurfovanje",AM[amSurfovanje ]);
+	INI_WriteInt( File, "amCVreme",AM[amCVreme ]);
+	INI_WriteInt( File, "amRAC",AM[amRAC ]);
+	INI_WriteInt( File, "amOrgLevel",AM[amOrgLevel ]);
+	INI_WriteInt( File, "amAFK",AM[amAFK ]);
+	INI_WriteInt( File, "amRekSpam",AM[amRekSpam ]);
+	INI_WriteInt( File, "amCommand",AM[amCommand ]);
+	INI_WriteInt( File, "amOldPos",AM[amOldPos ]);
+	INI_WriteInt( File, "amLider",AM[amLider ]);
+	INI_WriteInt( File, "amWeather",AM[amWeather ]);
+	INI_WriteInt( File, "amGPS",AM[amGPS ]);
+	INI_WriteInt( File, "amStream",AM[amStream ]);
+	INI_WriteInt( File, "amStreamTL",AM[amStreamTL ]);
+	INI_WriteInt( File, "amIme",AM[amIme ]);
+	INI_WriteInt( File, "amLog",AM[amLog ]);
+	INI_WriteInt( File, "amDah",AM[amDah ]);
+	INI_Close(File);
+	return true;
+}
+
+_callback: SacuvajGovornicu(idgova)
+{
+    new dFile[128];
+	format(dFile, sizeof(dFile),"govornice/Govornica_%d.ini",idgova);
+	new INI:File = INI_Open(dFile);
+	INI_WriteFloat(File,"goPosX",GOI[idgova][goPosX ]);
+	INI_WriteFloat(File,"goPosY",GOI[idgova][goPosY ]);
+	INI_WriteFloat(File,"goPosZ",GOI[idgova][goPosZ ]);
+	INI_WriteFloat(File,"goRotX",GOI[idgova][goRotX ]);
+	INI_WriteFloat(File,"goRotY",GOI[idgova][goRotY ]);
+	INI_WriteFloat(File,"goRotZ",GOI[idgova][goRotZ ]);
+	INI_WriteInt( File, "goPostavljen",GOI[idgova][goPostavljen ]);
+	INI_Close(File);
+	return true;
+}
+
+stock FirmaNovac(playerid, firma, iznos)
+{
+	if( iznos < 0 || iznos > 99999999) return true;
+	if( PI[ playerid ][ pLevel] > 1)
+	{
+	    if( !strcmp(FI[firma][fIznuda], "Russian Mafia", true))
+        {
+            SEI[0][seNovac] += iznos/50;
+			SacuvajSef(0);
+			SefLabelUpdate(0);
+        }
+        else if( !strcmp(FI[firma][fIznuda], "Yakuza", true))
+        {
+            SEI[2][seNovac] += iznos/50;
+			SacuvajSef(2);
+			SefLabelUpdate(2);
+        }
+        else if( !strcmp(FI[firma][fIznuda], "The Escobar Cartel", true))
+        {
+            SEI[3][seNovac] += iznos/50;
+			SacuvajSef(3);
+			SefLabelUpdate(3);
+        }
+        else if( !strcmp(FI[firma][fIznuda], "Private Mafia 1", true))
+        {
+            SEI[8][seNovac] += iznos/50;
+			SacuvajSef(8);
+			SefLabelUpdate(8);
+        }
+		FI[firma][fKasa] += iznos;
+	    SacuvajFirmu(firma);
+	}
+	else if( PI[ playerid ][ pLevel] == 1)
+	{
+	    SacuvajFirmu(firma);
+	}
+	return true;
+}
+
+stock FirmaNovacOduzmi(playerid, firma, iznos)
+{
+    if( PI[ playerid ][ pLevel] > 1)
+	{
+		FI[firma][fKasa] -= iznos;
+	    SacuvajFirmu(firma);
+	}
+	else if( PI[ playerid ][ pLevel] == 1)
+	{
+	    SacuvajFirmu(firma);
+	}
+	return true;
+}
+
+stock FirmaLabelIPickup(idfirme)
+{
+	new string[256];
+	if( FI[idfirme][fImaVlasnika] == 0)
+	{
+		DestroyDynamic3DTextLabel(FirmaLabel[idfirme ]);
+		DestroyDynamicPickup(FirmaPickup[idfirme ]);
+		format(string,sizeof(string),"[ Firma  Â» (%d) ]\nVrsta Â» %s\nCijena Â» $%d\nNivo Â» %d\nZa kupovinu Â» /kupifirmu", idfirme, FI[idfirme][fNaziv], FI[idfirme][fCena], FI[idfirme][fLevel ]);
+		FirmaLabel[idfirme] = C3D(string ,PRODAJESE,FI[idfirme][fUlazX], FI[idfirme][fUlazY], FI[idfirme][fUlazZ],15);
+		FirmaPickup[idfirme] = CDP(1274, 1, FI[idfirme][fUlazX], FI[idfirme][fUlazY], FI[idfirme][fUlazZ ]);
+		CDP(19132, 1, FI[idfirme][fIzlazX], FI[idfirme][fIzlazY], FI[idfirme][fIzlazZ], FI[idfirme][fInt ]);
+	}
+	else if( FI[idfirme][fImaVlasnika] == 1)
+	{
+		DestroyDynamic3DTextLabel(FirmaLabel[idfirme ]);
+		DestroyDynamicPickup(FirmaPickup[idfirme ]);
+		format(string,sizeof(string),"[ Firma  Â» (%d) ]\nVrsta Â» %s\nVlasnik Â» %s\nNivo Â» %d\nIznuda Â» %s\nNeaktivnost Â» %dh", idfirme, FI[idfirme][fNaziv], FI[idfirme][fVlasnik], FI[idfirme][fLevel], FI[idfirme][fIznuda], FI[idfirme][fNeakt ]);
+		FirmaLabel[idfirme] = C3D(string ,KUPLJENO,FI[idfirme][fUlazX], FI[idfirme][fUlazY], FI[idfirme][fUlazZ],15);
+		FirmaPickup[idfirme] = CDP(19132, 1, FI[idfirme][fUlazX], FI[idfirme][fUlazY], FI[idfirme][fUlazZ ]);
+		CDP(19132, 1, FI[idfirme][fIzlazX], FI[idfirme][fIzlazY], FI[idfirme][fIzlazZ], FI[idfirme][fInt ]);
+	}
+	return true;
+}
+
+stock UlicaLabelIPickup(b)
+{
+	new string[256];
+	DestroyDynamic3DTextLabel(UlicaLabel[b ]);
+	DestroyDynamicPickup(UlicaPickup[b ]);
+	format(string,sizeof(string),"{008080}[ {FFFFFF}Ulica  Â» (%d) {008080}]\nNaziv Â» {FFFFFF}%s", b, UI[b][uIme ]);
+ 	UlicaLabel[b] = C3D(string ,-1,UI[b][uUlicaX], UI[b][uUlicaY], UI[b][uUlicaZ],15);
+	UlicaPickup[b] = CDP(1314, 1, UI[b][uUlicaX], UI[b][uUlicaY], UI[b][uUlicaZ ]);
+	return true;
+}
+
+stock KucaLabelIPickup(b)
+{
+	new string[256];
+	if( HI[b][hImaVlasnika] == 0)
+	{
+		DestroyDynamic3DTextLabel(KucaLabel[b ]);
+		DestroyDynamicPickup(KucaPickup[b ]);
+		format(string,sizeof(string), "[ Kuca  Â» (%d) ]\nCijena Â» $%d\nNivo Â» %d\nZa kupovinu Â» /kupikucu", b, HI[b][hCena], HI[b][hLevel ]);
+    	KucaLabel[b] = C3D(string ,PRODAJESE,HI[b][hUlazX], HI[b][hUlazY], HI[b][hUlazZ],15);
+    	KucaPickup[b] = CDP(1273, 1, HI[b][hUlazX], HI[b][hUlazY], HI[b][hUlazZ ]);
+	}
+	else if( HI[b][hImaVlasnika] == 1)
+	{
+		DestroyDynamic3DTextLabel(KucaLabel[b ]);
+		DestroyDynamicPickup(KucaPickup[b ]);
+		format(string,sizeof(string),"[ Kuca Â» (%d) ]\nVlasnik Â» %s\nNivo Â» %d\nCijena Â» $%d\nNeaktivnost Â» %dh", b, HI[b][hVlasnik], HI[b][hLevel], HI[b][hCena], HI[b][hNeakt ]);
+    	KucaLabel[b] = C3D(string ,KUPLJENO,HI[b][hUlazX], HI[b][hUlazY], HI[b][hUlazZ],15);
+    	KucaPickup[b] = CDP(1272, 1, HI[b][hUlazX], HI[b][hUlazY], HI[b][hUlazZ ]);
+	}
+	return true;
+}
+
+stock VikendicaLabelIPickup(b)
+{
+	new string[256];
+	if( VI[b][vImaVlasnika] == 0)
+	{
+		DestroyDynamic3DTextLabel(VikendicaLabel[b ]);
+		DestroyDynamicPickup(VikendicaPickup[b ]);
+		format(string,sizeof(string),"[ Vikendica  Â» (%d) ]\nCijena Â» $%d\nNivo Â» %d\nZa kupovinu Â» /kupivikendicu", b, VI[b][vCena], VI[b][vLevel ]);
+    	VikendicaLabel[b] = C3D(string ,PRODAJESE,VI[b][vUlazX], VI[b][vUlazY], VI[b][vUlazZ],15);
+    	VikendicaPickup[b] = CDP(1318, 1, VI[b][vUlazX], VI[b][vUlazY], VI[b][vUlazZ ]);
+	}
+	else if( VI[b][vImaVlasnika] == 1)
+	{
+		DestroyDynamic3DTextLabel(VikendicaLabel[b ]);
+		DestroyDynamicPickup(VikendicaPickup[b ]);
+		format(string,sizeof(string),"[ Vikendica  Â» (%d) ]\nVlasnik Â» %s\nNivo Â» %d\nCijena Â» $%d\nNeaktivnost Â» %dh", b, VI[b][vVlasnik], VI[b][vLevel], VI[b][vCena], VI[b][vNeakt ]);
+    	VikendicaLabel[b] = C3D(string ,KUPLJENO,VI[b][vUlazX], VI[b][vUlazY], VI[b][vUlazZ],15);
+    	VikendicaPickup[b] = CDP(1318, 1, VI[b][vUlazX], VI[b][vUlazY], VI[b][vUlazZ ]);
+	}
+	return true;
+}
+
+stock ImanjeLabelIPickup(b)
+{
+	new string[256];
+	if( II[b][iImaVlasnika] == 0)
+	{
+	    DestroyDynamic3DTextLabel(ImanjeLabel[b ]);
+		DestroyDynamicPickup(ImanjePickup[b ]);
+		format(string,sizeof(string),"[ Imanje Â» (%d) ]\nCijena Â» $%d\nNivo: %d\nPrecnik Â» %dm\nZa kupovinu Â» /kupiimanje", b, II[b][iCena], II[b][iLevel], II[b][iRadius ]);
+		ImanjeLabel[b] = C3D(string ,PRODAJESE,II[b][iImanjeX], II[b][iImanjeY], II[b][iImanjeZ],15);
+		ImanjePickup[b] = CDP(1239, 1, II[b][iImanjeX], II[b][iImanjeY], II[b][iImanjeZ ]);
+	}
+	if( II[b][iImaVlasnika] == 1)
+	{
+		DestroyDynamic3DTextLabel(ImanjeLabel[b ]);
+		DestroyDynamicPickup(ImanjePickup[b ]);
+		format(string,sizeof(string),"[ Imanje Â» (%d) ]\nVlasnik Â» %s\nNivo Â» %d\nCijena Â» $%d\nPrecnik Â» %dm\nNeaktivnost Â» %dh",b, II[b][iVlasnik], II[b][iLevel], II[b][iCena], b, II[b][iRadius], II[b][iNeakt ]);
+		ImanjeLabel[b] = C3D(string ,KUPLJENO,II[b][iImanjeX], II[b][iImanjeY], II[b][iImanjeZ],15);
+		ImanjePickup[b] = CDP(1239, 1, II[b][iImanjeX], II[b][iImanjeY], II[b][iImanjeZ ]);
+	}
+	return true;
+}
+
+stock GarazaLabelIPickup(b)
+{
+	new string[256];
+ 	if( GAI[b][gaImaVlasnika] == 0)
+  	{
+  	    DestroyDynamic3DTextLabel(GarazaLabel[b ]);
+  	    DestroyDynamicPickup(GarazaPickup[b ]);
+		format(string,sizeof(string),"[ Garaza Â» (%d) ]\nCijena Â» $%d\nNivo Â» %d\nZa kupovinu Â» /kupigarazu", b, GAI[b][gaCena], GAI[b][gaLevel ]);
+		GarazaLabel[b] = C3D(string ,PRODAJESE,GAI[b][gaGarazaX], GAI[b][gaGarazaY], GAI[b][gaGarazaZ],15);
+		GarazaPickup[b] = CDP(19133, 1, GAI[b][gaGarazaX], GAI[b][gaGarazaY], GAI[b][gaGarazaZ ]);
+	}
+	if( GAI[b][gaImaVlasnika] == 1)
+	{
+	    DestroyDynamic3DTextLabel(GarazaLabel[b ]);
+	    DestroyDynamicPickup(GarazaPickup[b ]);
+		format(string,sizeof(string),"[ Garaza Â» (%d) ]\nVlasnik Â» %s\nCijena Â» $%d\nNivo Â» %d\nNeaktivnost Â» %dh", b, GAI[b][gaVlasnik], GAI[b][gaCena], GAI[b][gaLevel], GAI[b][gaNeakt ]);
+		GarazaLabel[b] = C3D(string ,KUPLJENO,GAI[b][gaGarazaX], GAI[b][gaGarazaY], GAI[b][gaGarazaZ],15);
+		GarazaPickup[b] = CDP(19133, 1, GAI[b][gaGarazaX], GAI[b][gaGarazaY], GAI[b][gaGarazaZ ]);
+	}
+	return true;
+}
+
+stock StanLabelIPickup(b)
+{
+	new string[256];
+	if( SI[b][sImaVlasnika] == 0)
+	{
+		DestroyDynamic3DTextLabel(StanLabel[b ]);
+		DestroyDynamicPickup(StanPickup[b ]);
+		format(string,sizeof(string),"[ Stan Â» (%d) ]\nCijena Â» $%d\nNivo Â» %d\nZa kupovinu Â» /kupistan", b, SI[b][sCena], SI[b][sLevel ]);
+    	StanLabel[b] = C3D(string ,PRODAJESE,SI[b][sUlazX], SI[b][sUlazY], SI[b][sUlazZ],15,IPI,INVALID_VEHICLE_ID,0,SI[b][sVWex], -1, -1, 15.0);
+    	StanPickup[b] = CDP(19130, 1, SI[b][sUlazX], SI[b][sUlazY], SI[b][sUlazZ], SI[b][sVWex ]);
+    	CDP(19132, 1, SI[b][sUlazX], SI[b][sUlazY], SI[b][sUlazX], SI[b][sVWex ]);
+	}
+	else if( SI[b][sImaVlasnika] == 1)
+	{
+		DestroyDynamic3DTextLabel(StanLabel[b ]);
+		DestroyDynamicPickup(StanPickup[b ]);
+		format(string,sizeof(string),"[ Stan Â» (%d) ]\nVlasnik Â» %s\nNivo Â» %d\nCijena Â» $%d\nNeaktivnost Â» %dh", b, SI[b][sVlasnik], SI[b][sLevel], SI[b][sCena], SI[b][sNeakt ]);
+    	StanLabel[b] = C3D(string ,KUPLJENO,SI[b][sUlazX], SI[b][sUlazY], SI[b][sUlazZ],15,IPI,INVALID_VEHICLE_ID,0,SI[b][sVWex], -1, -1, 15.0);
+    	StanPickup[b] = CDP(19130, 1, SI[b][sUlazX], SI[b][sUlazY], SI[b][sUlazZ], SI[b][sVWex ]);
+    	CDP(19132, 1, SI[b][sUlazX], SI[b][sUlazY], SI[b][sUlazX], SI[b][sVWex ]);
+	}
+	return true;
+}
+
+stock TrafikaLabelIPickup(b)
+{
+	new string[256];
+	if( TI[b][tImaVlasnika] == 0)
+	{
+	    DestroyDynamic3DTextLabel(TrafikaLabel[b ]);
+	    DestroyDynamicPickup(TrafikaPickup[b ]);
+		format(string,sizeof(string),"[ Trafika  Â» (%d) ]\nCijena Â» $%d\nNivo Â» %d\nZa kupovinu Â» /kupitrafiku", b, TI[b][tCena], TI[b][tLevel ]);
+		TrafikaLabel[b] = C3D(string ,PRODAJESE,TI[b][tPickX], TI[b][tPickY], TI[b][tPickZ],15);
+		TrafikaPickup[b] = CDP(1274, 1, TI[b][tPickX], TI[b][tPickY], TI[b][tPickZ ]);
+	}
+	if( TI[b][tImaVlasnika] == 1)
+	{
+	    DestroyDynamic3DTextLabel(TrafikaLabel[b ]);
+	    DestroyDynamicPickup(TrafikaPickup[b ]);
+		format(string,sizeof(string),"[ Trafika  Â» (%d) ]\nVlasnik Â» %s\nNivo Â» %d\nCijena Â» $%d\nNeaktivnost: %dh", b, TI[b][tVlasnik], TI[b][tLevel], TI[b][tCena], TI[b][tNeakt ]);
+		TrafikaLabel[b] = C3D(string ,KUPLJENO,TI[b][tPickX], TI[b][tPickY], TI[b][tPickZ],15);
+		TrafikaPickup[b] = CDP(1274, 1, TI[b][tPickX], TI[b][tPickY], TI[b][tPickZ ]);
+	}
+	return true;
+}
+
+stock DrvoLabelUpdate(b)
+{
+    new dvr[24];
+   	if( DI[b][dVrsta] == 1) { dvr = "Kruska"; }
+   	else if( DI[b][dVrsta] == 2) { dvr = "Jabuka"; }
+   	else if( DI[b][dVrsta] == 3) { dvr = "Sljiva"; }
+   	new krk[256];
+   	if( DI[b][dRast] < 24)
+   	{
+	   	format(krk,sizeof(krk),"{008080}[ {FFFFFF}Drvo  Â» Nije izraslo {008080}]\nPreostalo vreme do izrastanja drveta Â» {FFFFFF}%dh\n{008080}Vrsta drveta Â» {FFFFFF}%s", 24-DI[b][dRast], dvr);
+	}
+	if( DI[b][dRast] > 23)
+   	{
+	   	if( DI[b][dRastVoca] < 24) { format(krk,sizeof(krk),"{008080}[ {FFFFFF}Voce  Â» Nije izraslo {008080}]\nPreostalo vreme do izrastanja voÃ¦a: {FFFFFF}%dh\n{008080}Vrsta drveta: {FFFFFF}%s", 24-DI[b][dRastVoca], dvr); }
+    	else if( DI[b][dRastVoca] > 23) { format(krk,sizeof(krk),"{008080}[ {FFFFF}Voce Â» Izraslo {008080}]\nMoÅ¾ete ga obrati Â» {FFFFFF}/oberivoce\n{008080}Vrsta voÃ¦a Â» {FFFFFF}%s", dvr); }
+	}
+	UpdateDynamic3DTextLabelText(DrvoLabel[b], -1, krk);
+	return true;
+}
+
+stock SefLabelUpdate(b)
+{
+	new string[256];
+	format(string,sizeof(string),"{F81414}(SEF [{FFFFFF}%d{F81414}])\n\nNovac: {FFFFFF}$%d\n{F81414}Il. supstanci: {FFFFFF}%d\n{F81414}Mats: {FFFFFF}%d\n\n{F81414}/sef",b,SEI[b][seNovac], SEI[b][seDroga], SEI[b][seMats ]);
+	UpdateDynamic3DTextLabelText(SefLabel[b], 0xFFFFFFFF, string);
+	return true;
+}
+
+stock ZgradaLabelUpdate(b)
+{
+	new string[256];
+	format(string,sizeof(string),"{008080}[ {FFFFFF}Zgrada  Â» (%d) {008080}]", b);
+	UpdateDynamic3DTextLabelText(ZgradaLabel[b], 0xFFFFFFFF, string);
+	return true;
+}
+
+stock ATMLabelUpdate(b)
+{
+	new string[256];
+	format(string,sizeof(string),"{008080}[ {FFFFFF}ATM  Â» (%d) {008080}]\n{FFFFFF}/atm\n/robatm", b);
+	UpdateDynamic3DTextLabelText(ATMLabel[b], 0xFF6347AA, string);
+	return true;
+}
+
+stock ParkingLabelUpdate(b)
+{
+	if( CI[b][cParking] > 0)
+	{
+		new stsr[256];
+		format(stsr,sizeof(stsr),"{B8FF02}Parking placen!\n(jos {FFFFFF}%d minuta{B8FF02})",CI[b][cParking ]);
+		Update3DTextLabelText(ParkingLabel[CI[b][cVehID]], -1, stsr);
+	}
+	else if( CI[b][cParking] < 1)
+	{
+		Delete3DTextLabel(ParkingLabel[CI[b][cVehID] ]);
+	}
+	return true;
+}
+
+//------------------------------------------------------------------------------
+stock ResetVehicleStatistics(i) {
+
+    if( i != INVALID_VEHICLE_ID)
+	{
+		BusyVehicle[ i ] = -1;
+	}
+}
+
+stock VehLabelUpdate(b)
+{
+	if( CI[b][cKupljen] == 0)
+	{
+	    DestroyDynamic3DTextLabel(CarLabel[CI[b][cVehID] ]);
+		new stsr[256];
+		new Float:x,Float:y,Float:z;
+		GetVehiclePos(CI[b][cVehID], x,y,z);
+		new model[24];
+		GetVehicleName(CI[b][cVehID] ,model,sizeof(model));
+		format(stsr,sizeof(stsr),"[ Vozilo Â» (%d) ]\nModel Â» %s\nCena Â» $%d\nZa kupovinu uÃ°ite u vozilo.", b, model, CI[b][cCena ]);
+		CarLabel[CI[b][cVehID]] = CreateDynamic3DTextLabel(stsr, VEHICLELABEL, x, y, z, 10.0, INVALID_PLAYER_ID, CI[b][cVehID], 0, -1, -1, -1, 10.0);
+	}
+	else if( CI[b][cKupljen] == 1)
+	{
+		DestroyDynamic3DTextLabel(CarLabel[CI[b][cVehID] ]);
+		CarLabel[CI[b][cVehID]] = Text3D:INVALID_3DTEXT_ID;
+	}
+	return true;
+}
+
+_callback: DajPayDayPoen()
+{
+	uptimet++;
+	TutorialMSG();
+    ParkingReduce();
+    new year, month, day;
+    getdate(year, month, day);
+    new form10[200];
+	foreach(Player, i)
+    {
+        if( IsPlayerConnected(i))
+       	{
+       	    if( UlogovanIgrac[ i ] == 1)
+       	    {
+       	        if( zsr1[ i ] > 0)
+       	        {
+       	            zsr1[ i ]--;
+				}
+       	        if( zsr[ i ] > 0)
+       	        {
+       	            zsr[ i ]--;
+				}
+				if( bunny[ i ] > 0)
+				{
+					bunny[ i ]--;
+				}
+	       	    if( PI[ i ][KontejnerVreme] != 0)
+	       	    {
+	       	        if( PI[ i ][KontejnerVreme] > 0)
+	                {
+	                    PI[ i ][KontejnerVreme]--;
+	                    if( PI[ i ][KontejnerVreme] < 1)
+		    			{
+							PI[ i ][KontejnerVreme] = 0;
+		     				SIM( i, "Sada mozete ponovo da pretrazujete kontejner!" );
+						}
+					}
+				}
+				if( PI[ i ][pMute] == 1)
+	        	{
+					if( PI[ i ][pVMute] > 0)
+		         	{
+		           		PI[ i ][pVMute]--;
+		             	if( PI[ i ][pVMute] < 1)
+			        	{
+			           		PI[ i ][pVMute] = 0;
+			         		PI[ i ][pMute] = 0;
+			        		SIM( i, "Odsluzili ste svoje vreme od mute, niste vise mutovani!" );
+		           		}
+					}
+				}
+				if( PI[ i ][pRobbing] > 0)
+				{
+					PI[ i ][pRobbing]--;
+					if( PI[ i ][pRobbing] < 1)
+					{
+						PI[ i ][pRobbing] = 0;
+					}
+				}
+				if( PI[ i ][pHangar] > 0)
+				{
+					PI[ i ][pHangar]--;
+					if( PI[ i ][pHangar] < 1)
+					{
+						PI[ i ][pHangar] = 0;
+					}
+				}
+		        if( PI[ i ][pVIP] > 0)
+		        {
+		            if( UlogovanIgrac[ i ] == 1)
+			        {
+			            new y, m, d;
+				    	getdate(y, m, d);
+				    	new VIPDani, lold;
+				   		if( d == PI[ i ][pVIPDan] && m == PI[ i ][pVIPMesec])
+						{
+				   			VIPDani = 30;
+						}
+						if( d > PI[ i ][pVIPDan] && m == PI[ i ][pVIPMesec])
+						{
+							lold = d-PI[ i ][pVIPDan]-30;
+							VIPDani = lold*-1;
+						}
+						if( d < PI[ i ][pVIPDan] && m != PI[ i ][pVIPMesec])
+						{
+							VIPDani = PI[ i ][pVIPDan]-d;
+							if( m > PI[ i ][pVIPMesec]+1 && PI[ i ][pVIPMesec] < 12)
+						    {
+						        VIPDani = 0;
+						    }
+						}
+						if( d >= PI[ i ][pVIPDan] && m != PI[ i ][pVIPMesec])
+						{
+				   			VIPDani = 0;
+						}
+						if( PI[ i ][pVIPDan] == 1 && d == 31)
+						{
+					  		VIPDani = 0;
+						}
+						if( VIPDani == 0)
+						{
+						    PI[ i ][pVIP] = 0;
+				      		PI[ i ][pVIPDan] = 0;
+				        	PI[ i ][pVIPMesec] = 0;
+				         	PI[ i ][pVIPGodina] = 0;
+				          	SetPlayerColor(i, COLORSET);
+				            SIM( i, "Vas "COL_SMEDJABOJA"V.I.P {FFFFFF}paket je istekao, ako zelite ponovo da donirate javite se Vlasniku..." );
+				            SCM(i, -1, "Ugodnu igru vam zeli "COL_SMEDJABOJA"Dubaitim!" );
+				            format(form10, 200, "{95AB09}!(warning) %s je istekao VIP! || %d/%d/%d", GetName(i), d, m, y);
+				            PAdm(ZUTA, form10, 1);
+						}
+					}
+				}
+				if( PI[ i ][pPlataPoen] < 59)
+		        {
+	 				PI[ i ][pPlataPoen]++;
+	 				if( PI[ i ][pPlataPoen] == 10 || PI[ i ][pPlataPoen] == 20 || PI[ i ][pPlataPoen] == 30 ||
+	 				PI[ i ][pPlataPoen] == 40 || PI[ i ][pPlataPoen] == 50) SaveAccount(i); // Snimanje naloga svakih 10 minuta
+				}
+				else
+				{
+				    Plata(i);
+				    PI[ i ][pPlataPoen] = 0;
+				}
+			}
+		}
+	}
+	return true;
+}
+
+_callback: Plata(playerid)
+{
+	if( IsPlayerConnected( playerid ))
+	{
+	    if( PI[ playerid ][ pLevel] > 0)
+	    {
+		    new nxtlevel = PI[ playerid ][ pLevel]+1;
+			new expamount = nxtlevel*levelexp;
+			new platica = PI[ playerid ][ pPlata];
+			new kamatni = 0;
+			Nagradni[ playerid ]++; // Dodavanje nagradnog sata!
+			if( Nagradni[ playerid ] > PI[ playerid ][ pNajviseOnline])
+			{
+			    PI[ playerid ][ pNajviseOnline] = Nagradni[ playerid ];
+			}
+			if( PI[ playerid ][ pAdmin ] > 0 || PI[ playerid ][ pGameMaster] > 0 || PI[ playerid ][ pVIP] > 0)
+			{
+				kamatni = 2;
+			}
+			if( PI[ playerid ][ pVIP] > 0)
+			{
+				kamatni = 2;
+			}
+			if( PI[ playerid ][ pKljucVikendice] != 9999 && PI[ playerid ][ pKljucKuce] != 9999)
+			{
+				kamatni = 3;
+			}
+			if( PI[ playerid ][ pKljucVikendice] != 9999 && PI[ playerid ][ pKljucFirme ] != 9999)
+			{
+				kamatni = 3;
+			}
+			if( PI[ playerid ][ pKljucVikendice] != 9999 && PI[ playerid ][ pKljucStana] != 9999)
+			{
+				kamatni = 3;
+			}
+			if( PI[ playerid ][ pKljucFirme ] != 9999 && PI[ playerid ][ pKljucKuce] != 9999)
+			{
+				kamatni = 4;
+			}
+			if( PI[ playerid ][ pKljucFirme ] != 9999 && PI[ playerid ][ pKljucStana] != 9999)
+			{
+				kamatni = 4;
+			}
+			if( PI[ playerid ][ pKljucStana] != 9999 && PI[ playerid ][ pKljucKuce] != 9999)
+			{
+				kamatni = 4;
+			}
+			if( PI[ playerid ][ pKljucFirme ] != 9999 && PI[ playerid ][ pKljucKuce] != 9999 && PI[ playerid ][ pKljucStana] != 9999 && PI[ playerid ][ pKljucVikendice] != 9999)
+			{
+				kamatni = 5;
+			}
+			if( PI[ playerid ][ pAdmin ] > 4)
+			{
+				kamatni = 5;
+			}
+			if( PI[ playerid ][ pVIP] > 3)
+			{
+				kamatni = 5;
+			}
+			new staro = PI[ playerid ][ pAccount ];
+			if( !IsPlayerAFK(playerid))
+			{
+				if( PI[ playerid ][ pAdmin ] > 0)
+				{
+					SCM( playerid, -1, ""COL_SMEDJABOJA"DUBAI: {FFFFFF}Ti si Admin i dobio si 5000$ na bankovni racun!" );
+					PI[ playerid ][ pAccount ] += 5000;
+				}
+				if( PI[ playerid ][ pGameMaster ] > 0)
+			   	{
+					SCM( playerid, -1, ""COL_SMEDJABOJA"DUBAI: {FFFFFF}Ti si GameMaster i dobio/la si $1000 na bankovni racun." );
+					PI[ playerid ][ pAccount ] += 1000;
+				}
+				if( PI[ playerid ][ pPromoter] > 0)
+			   	{
+					SCM( playerid, -1, ""COL_SMEDJABOJA"DUBAI: {FFFFFF}Ti si Promoter i dobio/la si $600 na bankovni racun." );
+					PI[ playerid ][ pAccount ] += 600;
+				}
+				if( PI[ playerid ][ pYouTuber] > 0)
+			   	{
+					SCM( playerid, -1, ""COL_SMEDJABOJA"DUBAI: {FFFFFF}Ti si YouTuber i dobio/la si $450 na bankovni racun." );
+					PI[ playerid ][ pAccount ] += 450;
+				}
+				if( PI[ playerid ][ pGradonacelnik] > 0)
+			   	{
+					SCM( playerid, -1, ""COL_SMEDJABOJA"DUBAI: {FFFFFF}Ti si gradonacelnik i dobio/la si $15000 na bankovni racun." );
+					PI[ playerid ][ pAccount ] += 15000;
+				}
+				if( PI[ playerid ][ pSecurity] > 0)
+			   	{
+					SCM( playerid, -1, ""COL_SMEDJABOJA"DUBAI: {FFFFFF}Ti si security gradonacelnika i dobio/la si $10000 na bankovni racun." );
+					PI[ playerid ][ pAccount ] += 10000;
+				}
+				if( PI[ playerid ][ pVozac] > 0)
+			   	{
+					SCM( playerid, -1, ""COL_SMEDJABOJA"DUBAI: {FFFFFF}Ti si vozac gradonacelnika i dobio/la si $7500 na bankovni racun." );
+					PI[ playerid ][ pAccount ] += 7500;
+				}
+				if( PI[ playerid ][ pLeader ] > 0)
+			   	{
+					SCM( playerid, -1, ""COL_SMEDJABOJA"DUBAI: {FFFFFF}Ti si Lider i dobio/la si $1000 na bankovni racun." );
+					PI[ playerid ][ pAccount ] += 1000;
+				}
+				if( IsACop(playerid) || PI[ playerid ][ pMember] == 4 || PI[ playerid ][ pMember] == 5 || PI[ playerid ][ pMember] == 6 || PI[ playerid ][ pMember] == 15)
+			   	{
+			   	    if( PI[ playerid ][ pMember ] == 3 || PI[ playerid ][ pLeader ] == 3)
+			   	    {
+						SCM( playerid, -1, ""COL_SMEDJABOJA"DUBAI: {FFFFFF}Ti si clan drzavne organizacije (saobracajci) i dobio/la si $1500 na bankovni racun." );
+						PI[ playerid ][ pAccount ] += 1500;
+					}
+					else if( PI[ playerid ][ pMember ] == 15 || PI[ playerid ][ pLeader ] == 15)
+			   	    {
+						SCM( playerid, -1, ""COL_SMEDJABOJA"DUBAI: {FFFFFF}Ti si clan drzavne organizacije (parking servis) i dobio/la si $1500 na bankovni racun." );
+						PI[ playerid ][ pAccount ] += 1500;
+					}
+					else
+					{
+					    SCM( playerid, -1, ""COL_SMEDJABOJA"DUBAI: {FFFFFF}Ti si clan drzavne organizacije i dobio/la si $1000 na bankovni racun." );
+						PI[ playerid ][ pAccount ] += 1000;
+					}
+				}
+				if( PI[ playerid ][ pPenzija] == 1)
+				{
+				    SCM( playerid, -1, ""COL_SMEDJABOJA"DUBAI: {FFFFFF}Vi ste penzioner, dobili ste $2000 na bankovni racun." );
+				    PI[ playerid ][ pAccount ] += 2000;
+				}
+				if( PI[ playerid ][ pVIP] == 5)
+				{
+				    SCMF(playerid, -1, ""COL_SMEDJABOJA"DUBAI: {FFFFFF}Ti si VIP 5 i dobio si $1000 na bankovni racun." );
+				    PI[ playerid ][ pAccount ] += 1000;
+				}
+				if( PI[ playerid ][ pVIP] == 6)
+				{
+				    SCMF(playerid, -1, ""COL_SMEDJABOJA"DUBAI: {FFFFFF}Ti si VIP 6 i dobio si $1500 na bankovni racun." );
+				    PI[ playerid ][ pAccount ] += 1500;
+				}
+				if( PI[ playerid ][ pDonator] > 8)
+			 	{
+			 	    DajIgracuNovac(playerid, 1500);
+					SCM( playerid, -1, ""COL_SMEDJABOJA"DUBAI: {FFFFFF}Ti si 'Master Donator' i dobio si $1500 u dzep!" );
+			 	}
+			}
+			else
+			{
+			    SCM( playerid, -1, ""COL_SMEDJABOJA"DUBAI: {FFFFFF}Niste dobili novac od organizacije/liderstva/penzionisanja/pozicije, jer ste bili afk." );
+			}
+			if( PI[ playerid ][ pBankKredit] > 0)
+			{
+				new rand = random(100)+3500;
+				PI[ playerid ][ pAccount ] -= rand;
+				SCMF(playerid, -1, ""COL_SMEDJABOJA"DUBAI: {FFFFFF}Oduzeto vam je iz banke $%d, jer ste dizali kredit.",rand);
+				SCMF(playerid, -1, "Da biste podigli novi kredit, morate prvo otplatiti ovaj!" );
+				PI[ playerid ][ pBankKredit] -= rand;
+			}
+			if( PI[ playerid ][ pMember ] > 0)
+			{
+			    if( PI[ playerid ][ pAdmin ] < 1)
+			    {
+				    new orgtext[32];
+					if( PI[ playerid ][ pMember ] == 1) { orgtext = "Policija"; }
+					else if( PI[ playerid ][ pMember ] == 2) { orgtext = "Interventna"; }
+					else if( PI[ playerid ][ pMember ] == 3) { orgtext = "Saobracajna P."; }
+					else if( PI[ playerid ][ pMember ] == 4) { orgtext = "Bolnica"; }
+					else if( PI[ playerid ][ pMember ] == 5) { orgtext = "RTS"; }
+					else if( PI[ playerid ][ pMember ] == 6) { orgtext = "Taxi"; }
+					else if( PI[ playerid ][ pMember ] == 7) { orgtext = "RM"; }
+					else if( PI[ playerid ][ pMember ] == 8) { orgtext = "Los Surenos 13"; }
+					else if( PI[ playerid ][ pMember ] == 9) { orgtext = "Grove Street Families"; }
+					else if( PI[ playerid ][ pMember ] == 10) { orgtext = "Private Mafia 1"; }
+					else if( PI[ playerid ][ pMember ] == 11) { orgtext = "The Escobar Cartel"; }
+					else if( PI[ playerid ][ pMember ] == 12) { orgtext = "Ballas"; }
+					else if( PI[ playerid ][ pMember ] == 13) { orgtext = "Yakuza"; }
+					else if( PI[ playerid ][ pMember ] == 14) { orgtext = "Mara Salvatrucha 13"; }
+					else if( PI[ playerid ][ pMember ] == 15) { orgtext = "Parking Servis"; }
+				    PI[ playerid ][ pUgovor]++;
+				    SCMF(playerid, -1, ""COL_SMEDJABOJA"DUBAI: {FFFFFF}Ti si clan organizacije %s i ukupno si u njoj %d sati!", orgtext, PI[ playerid ][ pUgovor ]);
+				}
+			}
+			if( PI[ playerid ][ pBankKredit] < 0)
+			{
+			    PI[ playerid ][ pBankKredit] = 0;
+			}
+			new kizlicaore = 0;
+			if( PI[ playerid ][ pAccount ] < 3000000 || PI[ playerid ][ pAccount ]+PI[ playerid ][ pCash ] < 3000000 || PI[ playerid ][ pCash ] < 3000000)
+			{
+				PI[ playerid ][ pAccount ] += PI[ playerid ][ pPlata];
+				if( PI[ playerid ][ pAccount ] > 4999) PI[ playerid ][ pAccount ] += PI[ playerid ][ pAccount ]/5000*kamatni;
+				if( PI[ playerid ][ pAccount ] > 4999)
+				{
+				    kizlicaore = PI[ playerid ][ pAccount ]/5000*kamatni;
+				}
+				else
+				{
+				    kizlicaore = 0;
+				}
+			}
+			else
+			{
+			    kizlicaore = 0;
+				SCMF(playerid, -1, ""COL_SMEDJABOJA"DUBAI: {FFFFFF}Ti imas ukupno vise od $3.0M i zbog toga ti ne stize novac od kamatnog procenta!" );
+			}
+			new plt[300];
+			new celaplt[1024];
+			format(plt,300,"{C29B1D}Plata je stigla na vas racun!\n\nPlata: {FFFFFF}$%d\n\n{C29B1D}Staro stanje novca u banci: {FFFFFF}$%d\n{C29B1D}Novo stanje novca u banci: {FFFFFF}$%d\n\n{C29B1D}Kamatni procenat: {FFFFFF}0.%d (+$%d bank)\n\n{C29B1D}Nagradni sati: {FFFFFF}%d",platica,staro,PI[ playerid ][ pAccount ],kamatni,kizlicaore,Nagradni[ playerid ]);
+			format(celaplt,sizeof(celaplt),"%s",plt);
+			SPD(playerid, 19995, DSM, ""COL_SMEDJABOJA"Plata", celaplt, "OK", "" );
+			GameTextForPlayer( playerid, "~y~PayDay", 5000, 1);
+			if( PI[ playerid ][ pOtkaz] > 0)
+			{
+				PI[ playerid ][ pOtkaz]--;
+			}
+			PI[ playerid ][ pSati]++;
+			new sati = PI[ playerid ][ pSati];
+			if( sati == 500 || sati == 1000 || sati == 1500 || sati == 2000 || sati == 2500 || sati == 3000 || sati == 3500 || sati == 4000 || sati == 4500 || sati == 5000 || sati == 5500 ||
+		 	sati == 6000 || sati == 6500 || sati == 7000 || sati == 7500 || sati == 8000 || sati == 8500 || sati == 9000 || sati == 9500 || sati == 10000)
+		 	{
+				DajIgracuNovac(playerid, 500000);
+		 	    SCMF(playerid, -1, ""COL_SMEDJABOJA"DUBAI: {FFFFFF}Cestitamo! Napunili ste %d sati igre i dobili ste 500,000$!",PI[ playerid ][ pSati ]);
+		 	}
+			PI[ playerid ][ pPlata] = 0;
+			PI[ playerid ][ pPlataPoen] = 0;
+			if(  GetPVarInt( playerid, "srecni_sati" ) == 0 )
+			{
+			    PI[ playerid ][ pExp]++;
+			    if( PI[ playerid ][ pVIP] == 4)
+			    {
+			        PI[ playerid ][ pExp]++;
+			    }
+			    else if( PI[ playerid ][ pVIP] > 4)
+			    {
+			        PI[ playerid ][ pExp] += 2;
+			    }
+			    else if( PI[ playerid ][ pAdmin ] > 0)
+			    {
+			        PI[ playerid ][ pExp] += 2;
+			    }
+			}
+			if(  GetPVarInt( playerid, "srecni_sati" ) == 1 )
+			{
+			    PI[ playerid ][ pExp] += 2;
+			    if( PI[ playerid ][ pVIP] > 4 || PI[ playerid ][ pAdmin] > 0) PI[ playerid ][ pExp]++;
+			}
+			new infostring[256];
+			if( PI[ playerid ][ pExp] >= expamount)
+			{
+				PI[ playerid ][ pLevel]++;
+				PI[ playerid ][ pExp] = 0;
+				new rucakxd[300];
+				format(rucakxd, sizeof(rucakxd), "~g~LEVEL UP~n~~w~Sada ste level %d!", nxtlevel);
+				GameTextForPlayer( playerid, rucakxd, 5000, 1);
+				new bonus = random(300)+7000;
+				format(infostring, 256, ""COL_SMEDJABOJA"DUBAI: {FFFFFF}Sada ste level %d. Bonus: %d!", nxtlevel,bonus);
+				SCM( playerid, CRVENA, infostring);
+				DajIgracuNovac(playerid, bonus);
+			}
+			SaveAccount(playerid);
+			if( UWaru[ playerid ] == 0)
+			{
+				if( PI[ playerid ][ pKazna] > 0)
+				{
+				    if( PI[ playerid ][ pJailed ] < 1)
+				    {
+				        if( !IsACop(playerid))
+				        {
+					        if( PI[ playerid ][ pKaznaWarn] == 0)
+					        {
+					            PI[ playerid ][ pKaznaWarn] = 1;
+					            SCM( playerid, -1, "{F81414}KAZNA: {FFFFFF}Dobili ste prvo (1/3) upozorenje za neplacenu kaznu!" );
+					            SCMF(playerid, -1, "Kazna se placa u policiji ili opstini. Vasa kazna iznosi: $%d!",PI[ playerid ][ pKazna ]);
+							}
+							else if( PI[ playerid ][ pKaznaWarn] == 1)
+							{
+							    PI[ playerid ][ pKaznaWarn] = 2;
+					            SCM( playerid, -1, "{F81414}KAZNA: {FFFFFF}Dobili ste drugo (2/3) upozorenje za neplacenu kaznu! Ako ne platite kaznu do vase sledece plate bicete osumnjiceni." );
+					            SCMF(playerid, -1, "Kazna se placa u policiji ili opstini. Vasa kazna iznosi: $%d!",PI[ playerid ][ pKazna ]);
+							}
+							else if( PI[ playerid ][ pKaznaWarn] == 2)
+							{
+							    if( PI[ playerid ][ pWanted] > 9)
+							    {
+									PI[ playerid ][ pWanted] = 10;
+							    }
+							    else
+							    {
+					    			PI[ playerid ][ pWanted] ++;
+							    }
+						    	PocinioZlocin(playerid, 255, "Neplacena saobracajna kazna" );
+						    	lz_SetPlayerWantedLevel(playerid, PI[ playerid ][ pWanted ]);
+						    	SCM( playerid, -1, "{F81414}KAZNA: {FFFFFF}Osumnjiceni ste jer niste platili kaznu, a dobili ste dva upozorenja!" );
+						    	SCM( playerid, -1, "Ako ne platite kaznu do sledece plate, ponovo cete biti osumnjceni!" );
+					            SCMF(playerid, -1, "Kazna se placa u policiji ili opstini. Vasa kazna iznosi: $%d!",PI[ playerid ][ pKazna ]);
+							}
+							SaveAccount(playerid);
+							return true;
+						}
+					}
+				}
+				if( PI[ playerid ][ pCash ] < 0 || PI[ playerid ][ pAccount ] < 0)
+				{
+				    if( PI[ playerid ][ pJailed ] < 1)
+				    {
+						SCM( playerid, -1, ""COL_SMEDJABOJA"DUBAI: {FFFFFF}Nisi otplatio dug (u dzepu/banci), sada si u zatvoru." );
+						GameTextForPlayer( playerid, "~r~Uhapsen si~n~~w~razlog:~n~~b~Neplaceni dug", 2000, 1);
+						TogglePlayerControllable( playerid, 0 );
+						jasenko_Ucitaj_Objekte(playerid, 10);
+						new djura = random(sizeof(gZatvorSpawn));
+						Morelli_SetPlayerPos(playerid, gZatvorSpawn[djura][0], gZatvorSpawn[djura][1], gZatvorSpawn[djura][2 ]);
+						PI[ playerid ][ pJailed ] = 1;
+						UsaoInt[ playerid ] = 1;
+						ResetAllWeapons(playerid);
+						PI[ playerid ][ pJailTime ] += 200;
+						FZIgrac[ playerid ] = 0;
+						SetPlayerVirtualWorld(playerid, 0);
+						FZStats(playerid);
+						SaveAccount(playerid);
+						return true;
+					}
+				}
+			}
+		}
+	}
+	return true;
+}
+
+_callback: PolaMinutTimer()
+{
+	/*if( apmt[0] == 1)
+	{
+		if( pmt == 1) PorukaSuvlasniku(0xAFAFAFAA, "- PMT STARTED (1)", 1);
+		TextDrawSetString(vremebrt1, PromenjljivePoruke[random(sizeof(PromenjljivePoruke)) ]);
+	} */
+	if( apmt[1] == 1)
+	{
+
+	    if( pmt == 1) PorukaSuvlasniku(0xAFAFAFAA, "- PMT (2)", 1);
+
+		new yea,mea,dea;
+		getdate(yea,mea,dea);
+		new srk[64];
+		format(srk, 64, "%02d/%02d/%d",dea,mea,yea);
+		TextDrawSetString(vremebrt2, srk);
+
+	}
+	if( apmt[2] == 1)
+	{
+
+		if( pmt == 1) PorukaSuvlasniku(0xAFAFAFAA, "- PMT (3)", 1);
+
+		if( LiftMesto == 0)
+		{
+		    MoveObject(afklift0,1737.60925, -1318.76501, 28.90000, 2.00);
+		    MoveObject(afklift1,1738.40000, -1318.76501, 28.90100, 2.00);
+		    LiftMesto = 1;
+		}
+		else if( LiftMesto == 1)
+		{
+		    MoveObject(afklift0,1737.60925, -1318.76501, 12.54740, 2.00);
+		    MoveObject(afklift1,1738.40000, -1318.76501, 12.54840, 2.00);
+		    LiftMesto = 0;
+		}
+
+	}
+	if( apmt[3] == 1)
+	{
+		if( pmt == 1) PorukaSuvlasniku(0xAFAFAFAA, "- PMT (5)", 1);
+
+		for(new v = 0; v < SS[BrojKreiranihVozila]; v++)
+		{
+		    if( FZCar(v))
+		    {
+				if( IsVehicleEmpty(v))
+				{
+					SetVehicleToRespawn(v);
+				}
+			}
+		}
+	}
+}
+
+_callback: UnRentTimer(playerid)
+{
+	if( Rentao[ playerid ] != 9999)
+	{
+	    SetVehicleToRespawn(Rentao[ playerid ]);
+	    Rentao[ playerid ] = 9999;
+	    SIM( playerid, "Vase vozilo koje ste iznajmili je unrentovano jer je proslo vreme vaseg renta.." );
+	    KillTimer( RentTimer[ playerid ]);
+	}
+	return true;
+}
+
+_callback: PickupLog(string[])
+{
+    if( AM[amLog] == 1)
+    {
+		new str[256];
+		format(str, sizeof(str), "%s\n",string);
+		new File:fajl;
+		fajl = fopen("logovi/pickups.log", io_append);
+		fwrite(fajl, str);
+		fclose(fajl);
+	}
+}
+
+_callback: RespawnujSveN()
+{
+	for(new car = 1; car <= SS[BrojKreiranihVozila]; car++)
+	{
+	    if( OwnableVozilo(car))
+	    {
+			if( IsVehicleEmpty(car))
+			{
+				SetVehicleToRespawn(car);
+			}
+		}
+	}
+	new s[256];
+	format(s, sizeof(s), "{FF0000}RESPAWN: {FFFFFF}Sva vozila su vracena u prvobitni polozaj." );
+	SCMTA(-1,s);
+	return true;
+}
+
+_callback: RespawnujSve()
+{
+	for(new car = 1; car <= SS[BrojKreiranihVozila]; car++)
+	{
+	    if( !OwnableVozilo(car))
+	    {
+	        if( IsVehicleEmpty(car))
+			{
+		        if( GetVehicleModel(car) != 435 && GetVehicleModel(car) != 584)
+		        {
+					SetVehicleToRespawn(car);
+				}
+			}
+		}
+	}
+	return true;
+}
+///////////////////////////////////// NE POMJEÅ AJ
+_callback: RespawnujSveNTimer()
+{
+	for(new car = 1; car <= SS[BrojKreiranihVozila]; car++)
+	{
+	    if( OwnableVozilo(car))
+	    {
+			if( IsVehicleEmpty(car))
+			{
+				SetVehicleToRespawn(car);
+			}
+		}
+	}
+	new s[256];
+	format(s, sizeof(s), "{FF0000}RESPAWN: {FFFFFF}Sva vozila su vracena u prvobitni polozaj." );
+	SCMTA(-1,s);
+	return true;
+}
+
+_callback: RespawnujSveTimer()
+{
+	for(new car = 1; car <= SS[BrojKreiranihVozila]; car++)
+	{
+	    if( !OwnableVozilo(car))
+	    {
+	        if( IsVehicleEmpty(car))
+			{
+		        if( GetVehicleModel(car) != 435 && GetVehicleModel(car) != 584)
+		        {
+					SetVehicleToRespawn(car);
+				}
+			}
+		}
+	}
+	return true;
+}
+
+_callback: IsVehicleEmpty(vehicleid)
+{
+	for(new i = 0; i < MAX_PLAYERS; i++)
+    {
+        if( IsPlayerConnected(i))
+		{
+    		if( IsPlayerInVehicle(i, vehicleid)) return false;
+		}
+    }
+	return true;
+}
+
+_callback: PorukaSuvlasniku(color,const string[],level)
+{
+    if( strlen(string) > 0)
+    {
+		for(new i=0; i<MAX_PLAYERS; i++)
+		{
+		    if( IsPlayerConnected(i))
+			{
+				if( UlogovanIgrac[ i ] == 1)
+				{
+					if (PI[ i ][ pAdmin ] > 4)
+					{
+						SCM(i, color, string);
+						printf("%s", string);
+					}
+				}
+			}
+		}
+	}
+}
+
+_callback: PosaljiKickLog(color,const string[],level)
+{
+    if( strlen(string) > 0)
+    {
+		for(new i=0; i<MAX_PLAYERS; i++)
+		{
+		    if( IsPlayerConnected(i))
+			{
+				if( UlogovanIgrac[ i ] == 1)
+				{
+					if( nadgleda[ i ] == 1)
+					{
+						if (PI[ i ][ pAdmin ] > 5)
+						{
+							SCM(i, color, string);
+							printf("%s", string);
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+_callback: PorukaVlasniku(color,const string[],level)
+{
+    if( strlen(string) > 0)
+    {
+		for(new i=0; i<MAX_PLAYERS; i++)
+		{
+		    if( UlogovanIgrac[ i ] == 1)
+			{
+				if (PI[ i ][ pAdmin ] > 5)
+				{
+					SCM(i, color, string);
+					printf("%s", string);
+				}
+			}
+		}
+	}
+}
+
+_callback: SMMSG(color,const string[])
+{
+    if( strlen(string) > 0)
+    {
+		for(new i=0; i<MAX_PLAYERS; i++)
+		{
+		    if( UlogovanIgrac[ i ] == 1)
+			{
+				if (PI[ i ][pGameMaster] > 1)
+				{
+					SCM(i, color, string);
+					printf("%s", string);
+				}
+			}
+		}
+	}
+}
+
+_callback: SMMSG1(color,const string[])
+{
+    if( strlen(string) > 0)
+    {
+		for(new i=0; i<MAX_PLAYERS; i++)
+		{
+		    if( UlogovanIgrac[ i ] == 1)
+			{
+				if (PI[ i ][pGameMaster] > 1 || PI[ i ][ pAdmin ] > 0)
+				{
+					SCM(i, color, string);
+					printf("%s", string);
+				}
+			}
+		}
+	}
+}
+
+_callback: SAMSG(color,const string[])
+{
+    if( strlen(string) > 0)
+    {
+		for(new i=0; i<MAX_PLAYERS; i++)
+		{
+		    if( UlogovanIgrac[ i ] == 1)
+			{
+				if (PI[ i ][ pAdmin ] > 0 || PI[ i ][pGameMaster] > 0)
+				{
+					SCM(i, color, string);
+					printf("%s", string);
+				}
+			}
+		}
+	}
+}
+
+_callback: PMAdmins(color,const string[],level)
+{
+    if( strlen(string) > 0)
+    {
+		for(new i=0; i<MAX_PLAYERS; i++)
+		{
+		    if( UlogovanIgrac[ i ] == 1)
+			{
+				if (PI[ i ][ pAdmin ] >= level)
+				{
+					SCM(i, color, string);
+					printf("%s", string);
+				}
+			}
+		}
+	}
+}
+
+_callback: ACD(color,const string[],level)
+{
+    if( strlen(string) > 0)
+    {
+		for(new i=0; i<MAX_PLAYERS; i++)
+		{
+		    if( UlogovanIgrac[ i ] == 1)
+			{
+				if (PI[ i ][ pAdmin ] > 0)
+				{
+					if( PI[ i ][pTogCD] == 0)
+					{
+						SCM(i, color, string);
+						printf("%s", string);
+					}
+				}
+			}
+		}
+	}
+}
+
+_callback: BEACW(color,const string[],level)
+{
+    if( strlen(string) > 0)
+    {
+		for(new i=0; i<MAX_PLAYERS; i++)
+		{
+		    if( IsPlayerConnected(i))
+			{
+				if( IsPlayerConnected(i))
+				{
+					if( UlogovanIgrac[ i ] == 1)
+					{
+						if (PI[ i ][ pAdmin ] > 0)
+						{
+						    if( PI[ i ][pTogWarns] == 0)
+						    {
+								SCM(i, color, string);
+								printf("%s", string);
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+_callback: PAdm(color,const string[],level)
+{
+    if( strlen(string) > 0)
+    {
+		for(new i=0; i<MAX_PLAYERS; i++)
+		{
+		    if( IsPlayerConnected(i))
+			{
+				if( IsPlayerConnected(i))
+				{
+					if( UlogovanIgrac[ i ] == 1)
+					{
+						if (PI[ i ][ pAdmin ] > 0)
+						{
+							SCM(i, color, string);
+							printf("%s", string);
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+_callback: PrisluskivanjeABS(color,const string[],level)
+{
+    if( strlen(string) > 0)
+    {
+		for(new i=0; i<MAX_PLAYERS; i++)
+		{
+		    if( IsPlayerConnected(i))
+			{
+				if( IsPlayerConnected(i))
+				{
+					if( UlogovanIgrac[ i ] == 1)
+					{
+						if (prisluskivanje[ i ] == 1)
+						{
+							SCM(i, color, string);
+							printf("%s", string);
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+_callback: GMChat(color,const string[],level)
+{
+    if( strlen(string) > 0)
+    {
+		for(new i=0; i<MAX_PLAYERS; i++)
+		{
+		    if( IsPlayerConnected(i))
+			{
+				if( UlogovanIgrac[ i ] == 1)
+				{
+					if (PI[ i ][ pAdmin ] > 0 || PI[ i ][pVIP] > 0 || PI[ i ][pGameMaster] > 0 || PI[ i ][pPromoter] > 0 || PI[ i ][pGChat] > 0 || PI[ i ][pYouTuber] > 0 || PI[ i ][pDonator] > 2)
+					{
+						SCM(i, color, string);
+						printf("%s", string);
+					}
+				}
+			}
+		}
+	}
+}
+
+_callback: SupChat(color,const string[],level)
+{
+    if( strlen(string) > 0)
+    {
+		for(new i=0; i<MAX_PLAYERS; i++)
+		{
+		    if( IsPlayerConnected(i))
+			{
+				if( UlogovanIgrac[ i ] == 1)
+				{
+					if (PI[ i ][ pAdmin ] > 0 || PI[ i ][pGameMaster] > 0)
+					{
+						SCM(i, color, string);
+						printf("%s", string);
+					}
+				}
+			}
+		}
+	}
+}
+
+_callback: VladaChat(color,const string[],level)
+{
+    if( strlen(string) > 0)
+    {
+		for(new i=0; i<MAX_PLAYERS; i++)
+		{
+		    if( IsPlayerConnected(i))
+			{
+				if( UlogovanIgrac[ i ] == 1)
+				{
+					if( PI[ i ][pGradonacelnik] > 0 || PI[ i ][ pAdmin ] > 0)
+					{
+						SCM(i, color, string);
+						printf("%s", string);
+					}
+				}
+			}
+		}
+	}
+}
+
+public OnPlayerCommandReceived(playerid, cmdtext[])
+{
+    if( !IsPlayerConnected( playerid )) return 0;
+
+    if( PI[ playerid ][ pAdmin ] < 1 && PI[ playerid ][ pGameMaster] < 1) {
+	    if( antiCheatCS[ playerid ][SpamCommand] > 0) {
+		    SEM( playerid, "Ne mozes spamati komande svakih 2 sec!" );
+			return 0;
+		}
+		antiCheatCS[ playerid ][SpamCommand] += 2;
+ 	}
+
+	if( UlogovanIgrac[ playerid ] != 1)
+	{
+	    SEM( playerid, "Trebate se prijaviti da bi ste mogli koristit ovu komandu !" );
+		return 0;
+	}
+	return 1;
+}
+
+public OnPlayerCommandPerformed(playerid, cmdtext[], success)
+{
+    if( isnull(cmdtext))
+	{
+	    return false;
+	}
+	if( !success)
+	{
+		SEM( playerid, "Ta komanda ne postoji ili moras cekati 2 sekunde!" );
+		return true;
+	}
+    return true;
+}
+
+SCMF(playerid, colour, format[], va_args<>)
+{
+    new out[384];
+    va_format(out, sizeof (out), format, va_start<3>);
+    SendClientMessage(playerid, colour, out);
+}
+task GlobalTimer[1000]()
+{
+
+	new string[256];
+
+	new hou,mou;
+	gettime(hou,mou);
+	new srk[64];
+	format(srk, 64, "%02d:%02d",hou,mou);
+	TextDrawSetString(vremebrt2, srk);
+
+	OnlinePlayers();
+
+
+	#if EXIT_EVENT == 1
+	EXITMusic();
+	#endif
+
+	if( OnlinePlayers() > SS[ssRekord])
+	{
+	    if( AM[amRekSpam] == 1)
+	    {
+			new str[128];
+			format(str,128,"REKORD: {FFFFFF}Oboren je rekord sa %d igraca na %d igraca!",SS[ssRekord],OnlinePlayers());
+			SCMTA(ALLDEPT, str);
+		}
+	    format(string, sizeof(string), "~y~Record: ~w~%d", OnlinePlayers());
+	   	TextDrawSetString(igraci1, string);
+	   	SS[ssRekord] = OnlinePlayers();
+	   	SacuvajStatistiku();
+	}
+
+	format(string, sizeof(string), "~y~Record: ~w~%d", SS[ssRekord ]);
+	TextDrawSetString(igraci1, string);
+
+    format(string, sizeof(string), "~y~Online: ~w~%d", OnlinePlayers());
+    TextDrawSetString(igraci0, string);
+
+
+    new Float:health, cid;
+    new strr[64], strr1[64];
+    foreach(Player, i)
+	{
+ 		if( UlogovanIgrac[ i ] == 1)
+   		{
+		    SetPlayerScore(i, PI[ i ][pLevel ]);
+
+		   	if( Bublic[ i ] == 0)
+			{
+			    // ========================================================== //
+			    if( PI[ i ][pjasenkoRank] == 1)
+			    {
+			        SetPlayerChatBubble( i, "[SKRIPTER]", 0x000000FF, 35.0, 10000);
+			    }
+			    // ========================================================== //
+			    if( PI[ i ][pjasenkoRank] == 1)
+			    {
+			        SetPlayerChatBubble( i, "[MAPPER]", 0x000000FF, 35.0, 10000);
+			    }
+			    // ========================================================== //
+			    if( PI[ i ][pjasenkoRank] == 1)
+			    {
+			        SetPlayerChatBubble( i, "[DIREKTOR]", 0x000000FF, 35.0, 10000);
+			    }
+			    // ========================================================== //
+                if( IsPlayerAFK(i) && Ubijo[ i ] == 0)
+				{
+					SetPlayerChatBubble( i, "[AFK]", 0x33CCFFAA, 35.0, 10000);
+					AFKo[ i ] = 1;
+ 				}
+ 				// ========================================================== //
+ 				else if( PI[ i ][pMute] > 0)
+			 	{
+					SetPlayerChatBubble( i, "[UÃˆUTKAN]", 0x33CCFFAA, 35.0, 10000);
+				}
+				// ========================================================== //
+		        else if( PI[ i ][ pAdmin ] == 6)
+				{
+					SetPlayerChatBubble( i, "[VLASNIK]", 0x000000FF, 35.0, 10000);
+				}
+				// ========================================================== //
+				else if( PI[ i ][ pAdmin ] == 5)
+				{
+					SetPlayerChatBubble( i, "[DIREKTOR]", 0x000000FF, 35.0, 10000);
+				}
+				// ========================================================== //
+				else if( PI[ i ][ pAdmin ] == 4)
+				{
+					SetPlayerChatBubble( i, "[HEAD ADMIN]", 0x000000FF, 35.0, 10000);
+				}
+				// ========================================================== //
+				else if( PI[ i ][ pAdmin ] < 4 && PI[ i ][ pAdmin ] >= 1)
+				{
+					SetPlayerChatBubble( i, "[ADMIN]", 0x000000FF, 35.0, 10000);
+				}
+				// ========================================================== //
+				else if( PI[ i ][pPromoter] == 1)
+				{
+					SetPlayerChatBubble( i, "[PROMOTER]", 0x33CCFFAA, 35.0, 10000);
+				}
+				// ========================================================== //
+				else if( PI[ i ][pYouTuber] == 1)
+				{
+					SetPlayerChatBubble( i, "[YOUTUBER]", 0xFF0000FF, 35.0, 10000);
+				}
+				// ========================================================== //
+				else if( PI[ i ][pGameMaster] == 3)
+				{
+					SetPlayerChatBubble( i, "[VODJA GAMEMASTERA]", 0x48E31CFF, 35.0, 10000);
+				}
+				// ========================================================== //
+				else if( PI[ i ][pGameMaster] == 2)
+				{
+					SetPlayerChatBubble( i, "[GAMEMASTER 2]", 0x48E31CFF, 35.0, 10000);
+				}
+				// ========================================================== //
+		        else if( PI[ i ][pGameMaster] == 1)
+				{
+					SetPlayerChatBubble( i, "[GAMEMASTER 1]", 0x48E31CFF, 35.0, 10000);
+				}
+				// ========================================================== //
+				else if( PI[ i ][pVIP] == 1)
+				{
+					SetPlayerChatBubble( i, "[VIP LEVEL 1]", 0x33CCFFAA, 35.0, 10000);
+				}
+				// ========================================================== //
+				else if( PI[ i ][pVIP] == 2)
+				{
+					SetPlayerChatBubble( i, "[VIP LEVEL 2]", 0x33CCFFAA, 35.0, 10000);
+				}
+				// ========================================================== //
+				else if( PI[ i ][pVIP] == 3)
+				{
+					SetPlayerChatBubble( i, "[VIP LEVEL 3]", 0x33CCFFAA, 35.0, 10000);
+				}
+				// ========================================================== //
+				else if( PI[ i ][pVIP] == 4)
+				{
+					SetPlayerChatBubble( i, "[VIP LEVEL 4]", 0x33CCFFAA, 35.0, 10000);
+				}
+				// ========================================================== //
+				else if( PI[ i ][pVIP] == 5)
+				{
+					SetPlayerChatBubble( i, "[VIP LEVEL 5]", 0x33CCFFAA, 35.0, 10000);
+				}
+    			// ========================================================== //
+				else if( PI[ i ][pVIP] == 6)
+				{
+					SetPlayerChatBubble( i, "[VIP LEVEL 6]", 0x33CCFFAA, 35.0, 10000);
+				}
+				// ========================================================== //
+				else if( PI[ i ][pKaznjen] > 0)
+				{
+					SetPlayerChatBubble( i, "[KAZNJEN]", 0x33CCFFAA, 35.0, 10000);
+				}
+				// ========================================================== //
+				else if( PI[ i ][pLevel] < 3)
+				{
+					SetPlayerChatBubble( i, "[TURISTA]", 0x33CCFFAA, 35.0, 10000);
+				}
+				// ========================================================== //
+			}
+			if( antiCheatCS[ i ][SpamChat] > 0) antiCheatCS[ i ][SpamChat]--;
+			if( antiCheatCS[ i ][SpamCommand] > 0) antiCheatCS[ i ][SpamCommand]--;
+			CheckWeapons(i);
+			CheckTeleports(i);
+			AntiCheat(i);
+            if( IsPlayerInRangeOfPoint(i, 10, 1317.4214, -897.4703, 40.0014 ))
+			{
+				if( adria == false)
+				{
+					MoveDynamicObject(adriavrata1, 1321.2076, -897.3961, 38.5719, 3.0);
+					MoveDynamicObject(adriavrata2, 1313.6282, -897.3961, 38.5719, 3.0);
+			        SetTimer("adriavrata", 3000, 0);
+					adria = true;
+				}
+			}
+			else if( IsPlayerInRangeOfPoint(i, 10, 1688.7353, -1451.0650, 13.5958))
+			{
+				if( giga == false)
+				{
+					MoveObject(vrata, 1690.3733, -1450.9459, 13.6819, 2.0000);
+		        	SetTimer("GIGATRON_Vrata", 3000, 0);
+					giga = true;
+				}
+			}
+		  	if( IsACop(i) && PI[ i ][ pWanted ] > 0)
+			{
+		 		PI[ i ][ pWanted ] = 0;
+		 		lz_SetPlayerWantedLevel(i, PI[ i ][ pWanted  ]);
+			}
+			if( PI[ i ][pPenzija] == 1)
+			{
+			    if( PI[ i ][pJob] != 0)
+			    {
+			        PI[ i ][pJob] = 0;
+			        PI[ i ][pOtkaz] = 0;
+				}
+			}
+           	if( FZIgrac[ i ] < 1)
+	        {
+         		if( PI[ i ][ pAdmin ] < 1)
+           		{
+             		if( GetWeapon(i) > 15 && GetWeapon(i) < 40)
+               		{
+           				if( GetPlayerAmmo(i) > 1000)
+               			{
+                  			if( FZIgrac[ i ] < 1)
+                     		{
+								SetWeaponAmmo(i, GetWeapon(i), 1000);
+								SCM(i, -1, ""COL_SMEDJABOJA"DUBAI: {FFFFFF}Posto ste imali vise od 1000 metaka u ovom oruzju, metkovi su postavljeni na 1000." );
+							}
+						}
+					}
+				}
+			}
+			if( FZIgrac[ i ] > 0)
+   			{
+      			if( !IsPlayerInRangeOfPoint(i, 100, -1317.5505,2216.0356,288.1963) && !IsPlayerInRangeOfPoint(i, 100, -1394.3779,2171.0107,269.4884) && !IsPlayerInRangeOfPoint(i, 100, -1431.3927,2149.4238,249.5455) && !IsPlayerInRangeOfPoint(i, 100, -1471.0701,2127.3040,228.3691) &&
+         		!IsPlayerInRangeOfPoint(i, 100, -1504.7368,2107.5369,210.2020) && !IsPlayerInRangeOfPoint(i, 100, -1579.8063,2061.1433,174.2998) && !IsPlayerInRangeOfPoint(i, 300, -1632.9293,2029.9672,140.5354) && !IsPlayerInRangeOfPoint(i, 200, -1720.0942,1974.6179,92.4859) &&
+           		!IsPlayerInRangeOfPoint(i, 200, -1819.6614,1910.1406,57.4865) && !IsPlayerInRangeOfPoint(i, 1100, -2155.8940,1566.8428,7.0574))
+             	{
+              		SpawnujIgraca(i);
+				}
+			}
+			if( !IsACop(i) && PI[ i ][ pAdmin ] < 1 && PI[ i ][pGameMaster] < 1)
+	        {
+	            if( PI[ i ][ pWanted ] < 2 && PI[ i ][pLevel] > 1)
+	            {
+	                if( IsPlayerInRangeOfPoint(i, 2, -46.6047,-178.8960,-44.2071))
+	                {
+	                    if( PI[ i ][ pWanted ] == 0) PI[ i ][ pWanted ] += 2;
+	                    else if( PI[ i ][ pWanted ] == 1) PI[ i ][ pWanted ] ++;
+		            	PocinioZlocin(i, 255, "Ulazak u zabranjene prostorije" );
+						lz_SetPlayerWantedLevel(i, PI[ i ][ pWanted  ]);
+						GetPlayerPos(i, X, Y, Z);
+	                    if( PustenoBG == 0)
+						{
+						    PustenoBG = 1;
+						    KillTimer( AlarmBG);
+							AlarmBG = SetTimer("AlarmPustenBG", 25000, false);
+						}
+					}
+					else if( IsPlayerInRangeOfPoint(i, 2, 2017.4772,1172.5050,541.0759) || IsPlayerInRangeOfPoint(i, 2, 2017.4684,1174.3444,541.0759) || IsPlayerInRangeOfPoint(i, 2, 2017.4203,1175.8232,541.0759) || IsPlayerInRangeOfPoint(i, 3, 2019.0973,1173.6799,541.0759))
+					{
+					    if( PI[ i ][ pWanted ] == 0) PI[ i ][ pWanted ] += 2;
+	                    else if( PI[ i ][ pWanted ] == 1) PI[ i ][ pWanted ] ++;
+		            	PocinioZlocin(i, 255, "Ulazak u zabranjene prostorije" );
+						lz_SetPlayerWantedLevel(i, PI[ i ][ pWanted  ]);
+						GetPlayerPos(i, X, Y, Z);
+					}
+					else if( IsPlayerInRangeOfPoint(i, 2, -2045.8606,-26.2057,562.1808) || IsPlayerInRangeOfPoint(i, 2, -2045.8374,-24.9869,562.1968) || IsPlayerInRangeOfPoint(i, 2, -2045.8179,-23.9559,562.2102) || IsPlayerInRangeOfPoint(i, 2, -2045.8013,-23.0595,562.2216) ||
+					IsPlayerInRangeOfPoint(i, 2, -2045.7842,-22.1404,562.2333) || IsPlayerInRangeOfPoint(i, 2, -2045.8225,-21.3057,562.2070) || IsPlayerInRangeOfPoint(i, 2, -2045.8279,-20.4548,562.2034) || IsPlayerInRangeOfPoint(i, 2, -2045.8323,-19.7483,562.2003) ||
+					IsPlayerInRangeOfPoint(i, 2, -2045.8378,-18.9659,562.1966) || IsPlayerInRangeOfPoint(i, 2, -2045.8433,-18.2101,562.1928) || IsPlayerInRangeOfPoint(i, 2, -2045.8486,-17.5900,562.1891) || IsPlayerInRangeOfPoint(i, 3, -2048.1733,-21.6947,560.5918) ||
+					IsPlayerInRangeOfPoint(i, 3, -2048.6467,-25.3649,560.2401) || IsPlayerInRangeOfPoint(i, 3, -2047.6149,-24.7230,560.9755) || IsPlayerInRangeOfPoint(i, 3, -2047.5013,-18.9684,561.0535) || IsPlayerInRangeOfPoint(i, 3, -2050.7188,-21.0832,558.8164))
+					{
+					    if( PI[ i ][ pWanted ] == 0) PI[ i ][ pWanted ] += 2;
+	                    else if( PI[ i ][ pWanted ] == 1) PI[ i ][ pWanted ] ++;
+		            	PocinioZlocin(i, 255, "Ulazak u zabranjene prostorije" );
+						lz_SetPlayerWantedLevel(i, PI[ i ][ pWanted  ]);
+						GetPlayerPos(i, X, Y, Z);
+					}
+					else if( IsPlayerInRangeOfPoint(i, 2, -297.1532,1387.0123,354.9119))
+					{
+					    if( PI[ i ][ pWanted ] == 0) PI[ i ][ pWanted ] += 2;
+	                    else if( PI[ i ][ pWanted ] == 1) PI[ i ][ pWanted ] ++;
+		            	PocinioZlocin(i, 255, "Ulazak u zabranjene prostorije" );
+						lz_SetPlayerWantedLevel(i, PI[ i ][ pWanted  ]);
+						GetPlayerPos(i, X, Y, Z);
+					}
+				}
+			}
+			if( CellTime[ i ] > 0 && KoristiGov[ i ] == 0)
+			{
+				if (CellTime[ i ] == cchargetime)
+				{
+					CellTime[ i ] = 1;
+					if( Mobile[Mobile[ i ]] == i)
+					{
+						CallCost[ i ] = CallCost[ i ]+callcost;
+					}
+				}
+			}
+			if( CellTime[ i ] == 0 && CallCost[ i ] > 0 && KoristiGov[ i ] == 0)
+			{
+				format(strr, sizeof(strr), "~w~Poziv kosta~n~~r~$%d kredita",CallCost[ i ]);
+				PI[ i ][pMobKredit] -= CallCost[ i ];
+				GameTextForPlayer(i, strr, 5000, 1);
+				CallCost[ i ] = 0;
+			}
+	        if( PI[ i ][ pJailed ] > 0)
+	        {
+		        if( PI[ i ][ pJailed ] > 0)
+			    {
+					if( PI[ i ][ pJailTime ] > 0)
+					{
+					    if( PI[ i ][ pJailed ] == 1)
+		                {
+		                    if( !IsPlayerInRangeOfPoint(i, 300.0, 523.074218, 1936.731933, 1120.898071) && !IsPlayerInRangeOfPoint(i, 50, 1772.494750,-1548.589111,9.913316))
+		                    {
+		                        new djura = random(sizeof(gZatvorSpawn));
+								Morelli_SetPlayerPos(i, gZatvorSpawn[djura][0], gZatvorSpawn[djura][1], gZatvorSpawn[djura][2 ]);
+								TogglePlayerControllable(i, 0);
+								jasenko_Ucitaj_Objekte(i, 10);
+								GameTextForPlayer(i, "~r~Izasli ste iz range-a zatvora,~n~zbog toga ste vraceni~n~u isti!", 5000, 3);
+							}
+						}
+						else if( PI[ i ][ pJailed ] == 2 || PI[ i ][ pJailed ] == 4)
+						{
+						    if( !IsPlayerInRangeOfPoint(i, 300.0, 177.1626,1881.5870,20.6311))
+		                    {
+								Morelli_SetPlayerPos(i, 107.2300,1920.6311,18.5208);
+								GameTextForPlayer(i, "~r~Izasli ste iz range-a zatvora,~n~zbog toga ste vraceni~n~u isti!", 5000, 3);
+							}
+						}
+						else if( PI[ i ][ pJailed ] == 3)
+						{
+						    if( !IsPlayerInRangeOfPoint(i, 100.0, 523.074218, 1936.731933, 1120.898071) && !IsPlayerInRangeOfPoint(i, 50, 1772.494750,-1548.589111,9.913316))
+		                    {
+		                        new djura = random(sizeof(gZatvorSpawn1));
+								Morelli_SetPlayerPos(i, gZatvorSpawn1[djura][0], gZatvorSpawn1[djura][1], gZatvorSpawn1[djura][2 ]);
+								TogglePlayerControllable(i, 0);
+								jasenko_Ucitaj_Objekte(i, 10);
+								GameTextForPlayer(i, "~r~Izasli ste iz range-a zatvora,~n~zbog toga ste vraceni~n~u isti!", 5000, 3);
+							}
+						}
+						else if( PI[ i ][ pJailed ] == 5)
+						{
+						    if( !IsPlayerInRangeOfPoint(i, 30.0, 1481.6906, -1667.4020, 28.3471))
+		                    {
+		                        Morelli_SetPlayerPos(i, 1481.6906, -1667.4020, 28.3471);
+								jasenko_Ucitaj_Objekte(i, 5);
+								GameTextForPlayer(i, "~r~Izasli ste iz range-a prdekane,~n~zbog toga ste vraceni~n~u istu!", 5000, 3);
+							}
+						}
+						if( TrenutnoObija[ i ] == 0)
+						{
+						    if( PI[ i ][ pJailed ] == 1 || PI[ i ][ pJailed ] == 3)
+							{
+						    	new str[128];
+								PI[ i ][ pJailTime ]--;
+								format(str, sizeof(str), "~n~~n~~n~~n~~n~~n~~n~~n~~b~Preostalo do izlaska~n~~w~%s", KonvertujVreme(PI[ i ][ pJailTime ]));
+				           		GameTextForPlayer(i, str, 2000, 3);
+							}
+							else if( PI[ i ][ pJailed ] == 2 || PI[ i ][ pJailed ] == 4)
+							{
+							    new str[128];
+								PI[ i ][ pJailTime ]--;
+								format(str, sizeof(str), "~n~~n~~n~~n~~n~~n~~n~~n~~b~Preostalo do izlaska~n~~w~%s", KonvertujVreme(PI[ i ][ pJailTime ]));
+				           		GameTextForPlayer(i, str, 2000, 3);
+							}
+							else if( PI[ i ][ pJailed ] == 5)
+							{
+							    new str[128];
+								PI[ i ][ pJailTime ]--;
+								format(str, sizeof(str), "~n~~n~~n~~n~~n~~n~~n~~n~~r~Prdekana - ~b~do izlaska~n~~w~%s", KonvertujVreme(PI[ i ][ pJailTime ]));
+				           		GameTextForPlayer(i, str, 2000, 3);
+							}
+						}
+					}
+					if( PI[ i ][ pJailTime ] <= 0)
+					{
+					    PI[ i ][ pJailTime ] = 0;
+						if( PI[ i ][ pJailed ] == 1)
+						{
+							Morelli_SetPlayerPos(i, 1824.870971, -1538.234008, 13.546875);
+						}
+						else if( PI[ i ][ pJailed ] == 2)
+						{
+						    SetPlayerWorldBounds(i,20000.0000,-20000.0000,20000.0000,-20000.0000);
+						    SetPlayerInterior(i, 0);
+						    Morelli_SetPlayerPos(i,1800.2277,-1577.6045,14.0625);
+						    UsaoInt[ i ] = 0;
+						    SetPlayerVirtualWorld(i, 0);
+						}
+						else if( PI[ i ][ pJailed ] == 3)
+						{
+						    Morelli_SetPlayerPos(i, 1824.870971, -1538.234008, 13.546875);
+						}
+					    else if( PI[ i ][ pJailed ] == 4)
+						{
+						    SetPlayerWorldBounds(i,20000.0000,-20000.0000,20000.0000,-20000.0000);
+						    SetPlayerInterior(i, 0);
+						    Morelli_SetPlayerPos(i,1800.2277,-1577.6045,14.0625);
+						    UsaoInt[ i ] = 0;
+						    SetPlayerVirtualWorld(i, 0);
+						    PI[ i ][pMute] = 0;
+					    	PI[ i ][pVMute] = 0;
+						}
+						else if( PI[ i ][ pJailed ] == 5)
+						{
+						    Morelli_SetPlayerPos(i, 1480.494018, -1672.541748, 14.046875);
+						}
+						PI[ i ][ pJailed ] = 0;
+						UsaoInt[ i ] = 0;
+						Zavezan[ i ] = 0;
+						SetPlayerSkin(i, PI[ i ][pSkin ]);
+						SetPlayerVirtualWorld(i, 0);
+						SCM(i, -1, ""COL_SMEDJABOJA"DUBAI: {FFFFFF}Vasa kazna je istekla, pusteni ste iz zatvora/alcatraza/prdekane!" );
+						TogglePlayerControllable(i, 1);
+					}
+				}
+			}
+			if( IsPlayerInAnyVehicle(i))
+		    {
+			    if( GetPlayerState(i) == PL_ST_DRIVER)
+			    {
+				    new brzzz1[64];
+				    format(brzzz1, sizeof(brzzz1), "%dkm/h", GetSpeed(i));
+				    PlayerTextDrawSetString(i, BRZINA_SYS[ i ][9], brzzz1);
+			    }
+		    }
+		    if( GetWeapon(i) > 0)
+			{
+			    if( PI[ i ][pLevel] < 2)
+			    {
+			        if( IsACop(i) || PI[ i ][ pAdmin ] > 0) { }
+			        else
+				    {
+				        GameTextForPlayer(i, "~w~Ti si Level 1-2 ne mozes~n~~b~posedovati oruzje!", 5000, 3);
+					    ResetAllWeapons(i);
+					}
+				}
+			}
+		    if(  GetPVarInt( i, "admin_duty" ) == 1  || FZIgrac[ i ] == 1 || Prisustvuje[ i ] == true)
+			{
+				if( IsPlayerConnected(i))
+				{
+				    if (IsPlayerInAnyVehicle(i))
+					{
+		  				cid = GetPlayerVehicleID(i);
+						GetVehicleHealth(cid, health);
+						if (health < 998)
+						{
+						    SetPVarInt(i, "PopravkaVozila", 1);
+						    Morelli_RepairVehicle(i, GetPlayerVehicleID(i));
+					        Morelli_SetVehicleHealth(GetPlayerVehicleID(i), 998.0);
+						}
+					}
+				}
+			}
+			if( PI[ i ][pCash] < 0)
+			{
+				if( PorukaNovac[ i ] == 0)
+				{
+					SCMF(i, -1, ""COL_SMEDJABOJA"DUBAI: {FFFFFF}U dugovima ste, morate ih otplatiti do sledece plate inace cete ici u zatvor. Vase dugovanje je $%d!", PI[ i ][pCash ]);
+					PorukaNovac[ i ] = 1;
+				}
+			}
+			else
+			{
+				PorukaNovac[ i ] = 0;
+			}
+			if( PI[ i ][pAccount] < 0)
+			{
+				if( PorukaNovacB[ i ] == 0)
+				{
+					SCMF(i, -1, ""COL_SMEDJABOJA"DUBAI: {FFFFFF}U dugovima ste na vasem bankovnom racunu. Vase dugovanje je $%d!", PI[ i ][pAccount ]);
+					SCM(i, -1, "Ako ne otplatite vas bankarski dug do sledece plate, idete u zatvor!" );
+					PorukaNovacB[ i ] = 1;
+				}
+			}
+			else
+			{
+				PorukaNovacB[ i ] = 0;
+			}
+			if( UlogovanIgrac[ i ] == 1)
+			{
+				if( GetPlayerState(i) == PL_ST_ONFOOT)
+				{
+					if( IsPlayerInRangeOfPoint(i, 1.5, 1957.6947,-1166.6119,20.5335))
+					{
+					    new stst[128];
+					    format(stst, sizeof(stst), "~r~Teritorija~n~~n~~w~Pod vlasnistvom:~n~~y~%s", TEI[0][teIme ]);
+				 		GameTextForPlayer(i, stst, 1500, 3);
+					}
+					else if( IsPlayerInRangeOfPoint(i, 1.5, 1888.9384,-2096.2488,13.4894))
+					{
+					    new stst[128];
+					    format(stst, sizeof(stst), "~r~Teritorija~n~~n~~w~Pod vlasnistvom:~n~~y~%s", TEI[1][teIme ]);
+				 		GameTextForPlayer(i, stst, 1500, 3);
+					}
+					else if( IsPlayerInRangeOfPoint(i, 1.5, 2442.6602,-1963.3077,13.5469))
+					{
+					    new stst[128];
+					    format(stst, sizeof(stst), "~r~Teritorija~n~~n~~w~Pod vlasnistvom:~n~~y~%s", TEI[2][teIme ]);
+				 		GameTextForPlayer(i, stst, 1500, 3);
+					}
+					else if( IsPlayerInRangeOfPoint(i, 1.5, 2334.6531,-1203.4213,27.9766))
+					{
+					    new stst[128];
+					    format(stst, sizeof(stst), "~r~Teritorija~n~~n~~w~Pod vlasnistvom:~n~~y~%s", TEI[3][teIme ]);
+				 		GameTextForPlayer(i, stst, 1500, 3);
+					}
+					else if( IsPlayerInRangeOfPoint(i, 1.5, 861.8116,-1255.5321,14.7561))
+					{
+					    new stst[128];
+					    format(stst, sizeof(stst), "~r~Teritorija~n~~n~~w~Pod vlasnistvom:~n~~y~%s", TEI[4][teIme ]);
+				 		GameTextForPlayer(i, stst, 1500, 3);
+					}
+					else if( IsPlayerInRangeOfPoint(i, 1.5, 1139.4343,-1762.0177,13.5956))
+					{
+					    new stst[128];
+					    format(stst, sizeof(stst), "~r~Teritorija~n~~n~~w~Pod vlasnistvom:~n~~y~%s", TEI[5][teIme ]);
+				 		GameTextForPlayer(i, stst, 1500, 3);
+					}
+					else if( IsPlayerInRangeOfPoint(i, 1.5, 1083.4670,-1226.6110,15.8203))
+					{
+					    new stst[128];
+					    format(stst, sizeof(stst), "~r~Teritorija~n~~n~~w~Pod vlasnistvom:~n~~y~%s", TEI[6][teIme ]);
+				 		GameTextForPlayer(i, stst, 1500, 3);
+					}
+					else if( IsPlayerInRangeOfPoint(i, 1.5, 2795.5872,-1619.3734,10.9219))
+					{
+					    new stst[128];
+					    format(stst, sizeof(stst), "~r~Teritorija~n~~n~~w~Pod vlasnistvom:~n~~y~%s", TEI[7][teIme ]);
+				 		GameTextForPlayer(i, stst, 1500, 3);
+					}
+				}
+			}
+		    if( IsPlayerInAnyVehicle(i))
+			{
+			    if( !VoziloNA(GetPlayerVehicleID(i)))
+				{
+					format(string, sizeof(string), "%dL", GorivoP[GetPlayerVehicleID(i) ]);
+		    		PlayerTextDrawSetString(i, BRZINA_SYS[ i ][10], string);
+				}
+				else
+				{
+				    format(string, sizeof(string), "N/A" );
+		    		PlayerTextDrawSetString(i, BRZINA_SYS[ i ][10], string);
+				}
+		    }
+		    if( UsaoInt[ i ] == 0)
+		    {
+			    new zone[MAX_ZONE_NAME], zone1[MAX_ZONE_NAME1];
+				GetPlayer2DZone(i, zone, MAX_ZONE_NAME);
+				format(strr,sizeof(strr),"%s", zone);
+				GetPlayer2DZone1(i, zone1, MAX_ZONE_NAME1);
+				format(strr1,sizeof(strr1),"%s", zone1);
+			}
+			else if( UsaoInt[ i ] == 1)
+			{
+				format(strr,sizeof(strr),"Interior" );
+				format(strr1,sizeof(strr1),"____" );
+			}
+			if( !strcmp(strr, strr1, true))
+			{
+			    format(strr1,sizeof(strr1),"____" );
+			}
+			if( strlen(strr) < 3)
+			{
+			    format(strr,sizeof(strr),"No data" );
+				format(strr1,sizeof(strr1),"____" );
+			}
+			format(zonawl[ i ], 128, strr);
+			PlayerTextDrawSetString(i, Zona[ i ], strr);
+			PlayerTextDrawSetString(i, Zona1[ i ], strr1);
+			new novac[128];
+			format(novac, sizeof(novac), "%d$", PI[ i ][ pAccount ]);
+			PlayerTextDrawSetString(i, Banka[ i ], novac);
+			new gold[128];
+			format(gold, sizeof(gold), "%dg", PI[ i ][ pZlato ]);
+			PlayerTextDrawSetString(i, Zlato[ i ], gold);
+			new plata[128];
+			format(plata, sizeof(plata), "$%d", PI[ i ][ pPlata ]);
+			PlayerTextDrawSetString(i, PlataT[ i ], plata);
+		    if( GetPlayerState(i) == PL_ST_DRIVER)
+			{
+				new Float:HP;
+				GetVehicleHealth(GetPlayerVehicleID(i), HP);
+				if( HP < 400.0)
+				{
+				    if( Ugaseno[ i ] == 0)
+				    {
+				        if( Prisustvuje[ i ] == false)
+				        {
+							GetVehicleParamsEx(GetPlayerVehicleID(i), engine, lights, alarm, doors, bonnet, boot, objective);
+							SetVehicleParamsEx(GetPlayerVehicleID(i), 0, lights, alarm, doors, bonnet, boot, objective);
+							SCM(i, -1, ""COL_SMEDJABOJA"DUBAI: {FFFFFF}Vozilo vam se ugasilo, jer je previse osteceno! Pozovite mehanicara (/pozovi 555)." );
+                            PlayerCruiseSpeed[ i ] = 0.00;
+                            if( Tempomat[ i ] == 1) SCM(i, -1, ""COL_SMEDJABOJA"DUBAI: {FFFFFF}Tempomat se ugasio!" );
+			    			Tempomat[ i ] = 0;
+							Ugaseno[ i ] = 1;
+							VoziloMotor[GetPlayerVehicleID(i)] = 0;
+						}
+					}
+				}
+			}
+		 	if( GetPlayerState(i) == PL_ST_DRIVER)
+		    {
+		        for(new sp; sp < MAX_SPIKE; sp++)
+				{
+				    if( SPI[sp][spPostavljen] == 1)
+				    {
+		  	        	if( IsPlayerInRangeOfPoint(i, 2.0, SPI[sp][spSpikeX], SPI[sp][spSpikeY], SPI[sp][spSpikeZ]))
+		            	{
+		  	                new panels, doorsz, lightsr, tires;
+		  	                new carid = GetPlayerVehicleID(i);
+				            GetVehicleDamageStatus(carid, panels, doorsz, lightsr, tires);
+				            UpdateVehicleDamageStatus(carid, panels, doorsz, lightsr, 15);
+		  	            }
+		  	        }
+		  	    }
+		  	}
+		 	if( GetWeapon(i) == 27 || GetWeapon(i) == 18 || GetWeapon(i) == 16)
+			{
+			    if( PI[ i ][ pAdmin ] < 1 && !IsACop(i))
+			    {
+			        if( UlogovanIgrac[ i ] == 1)
+			        {
+						ResetAllWeapons(i);
+					}
+				}
+			}
+		}
+		if( tlstart == 1)
+		{
+			if( IsPlayerInRangeOfPoint(i, 150, 826.081359, -2089.727783, 23.219699))
+			{
+				if( !IsACop(i))
+				{
+					if( PI[ i ][ pAdmin ] < 1)
+					{
+						if( IsPlayerInAnyVehicle(i))
+						{
+							SetVehicleToRespawn(GetPlayerVehicleID(i));
+							SCM(i, -1, ""COL_SMEDJABOJA"DUBAI: {FFFFFF}Vozilo vam je respawn-ovano jer ste prisli EXIT zoni, a isti je pokrenut!" );
+						}
+						if( GetWeapon(i) >= 1)
+						{
+							ResetAllWeapons(i);
+							SCM(i, -1, ""COL_SMEDJABOJA"DUBAI: {FFFFFF}Oduzet vam je svaki vid oruzja u vasem inv-u, jer ste u zoni EXIT-a!" );
+						}
+					}
+				}
+			}
+		}
+	}
+	return true;
+}
+// ========================================================================== //
+_callback: jasenko_Ucitaj_Objekte(playerid, vreme)
+{
+	if( VecUcitavaju[ playerid ] == 1) return true;
+	TogglePlayerControllable( playerid, 0 );
+	SCM( playerid, -1, ""COL_SMEDJABOJA"** {FFFFFF}Ucitavanje objekata..." );
+	SetTimerEx("jasenko_Objekti_Ucitani", vreme*1000, false, "i", playerid);
+	new Float:hp1, Float:arm1;
+    GetPlayerHealth(playerid, hp1);
+    GetPlayerArmour(playerid, arm1);
+	ObjHP[ playerid ] = hp1;
+	ObjARM[ playerid ] = arm1;
+	VecUcitavaju[ playerid ] = 1;
+	SetCameraBehindPlayer( playerid );
+	return true;
+}
+// ========================================================================== //
+_callback: jasenko_Objekti_Ucitani(playerid)
+{
+    if( VecUcitavaju[ playerid ] == 0)
+	{
+	    TextDrawShowForPlayer( playerid, Objects0);
+	    TextDrawHideForPlayer( playerid, Objects1);
+		return true;
+	}
+    if( Zavezan[ playerid ] > 0 || Tazovan[ playerid ] > 0)
+    {
+        TextDrawShowForPlayer( playerid, Objects0);
+	    TextDrawHideForPlayer( playerid, Objects1);
+		return true;
+	}
+	TogglePlayerControllable(playerid, 1);
+	SCM( playerid, -1, ""COL_SMEDJABOJA"** {FFFFFF}Objekti ucitani!" );
+	VecUcitavaju[ playerid ] = 0;
+	ObjHP[ playerid ] = 0.0;
+	ObjARM[ playerid ] = 0.0;
+	return true;
+}
+// ========================================================================== //
+_callback: SpawnujIgraca(playerid)
+{
+	if( IsPlayerConnected( playerid ))
+	{
+		for(new b = 0; b < sizeof(oescript_textdraw_login); b++)
+		{
+			TextDrawHideForPlayer( playerid, oescript_textdraw_login[b ]);
+		}
+
+	    Morelli_SetPlayerHealth(playerid, 100.0);
+		if( PI[ playerid ][ pReg ] == 1)
+		{
+			SetPlayerSkin(playerid, PI[ playerid ][ pSkin ]);
+		}
+		if( GetPlayerSkin(playerid) == 0)
+		{
+		    PI[ playerid ][ pSkin] = 59;
+		    SetPlayerSkin(playerid, 59);
+		}
+		Objekti(playerid);
+		if( PI[ playerid ][ pReg ] == 0)
+		{
+		    if( TekReg[ playerid ] == 0)
+			{
+			    if( AM[ amKonekt ] == 1){
+			    new playersip[256], krki[256], y, m,d, hhh, minn, sec;
+				GetPlayerIp(playerid,playersip,sizeof(playersip));
+				getdate(y,m,d);
+				gettime(hhh,minn,sec);
+				format(krki, sizeof(krki), "{F3FF02}CONNECT: Igrac %s[%d] se registruje na server. - [IP: %s] - [%d/%d/%d] - [%d:%d:%d] !",GetName( playerid ),playerid,playersip,d,m,y,hhh,minn,sec);
+				PAdm(SVETLOZUTA, krki, 1);
+				RegisterLog(krki); }
+			    KameraRegLog(playerid);
+			    KillTimer( LogTimer[ playerid ]);
+			    if( AM[ amCVreme ] == 1){
+		    	LogTimer[ playerid ] = SetTimerEx("LogoTimer", 30000, false, "i", playerid); }
+				KillTimer( RTTimer[ playerid ]);
+	        	SetPlayerColor(playerid, SIVA2);
+	        	SelectTextDraw(playerid, 0xA3B4C5FF);
+				//SCM( playerid,""COL_SMEDJABOJA"DUBAI: {FFFFFF}Dobro dosao na DubaiRolePlay samp server!" );
+				PlayAudioStreamForPlayerEx(playerid, "http://www.coolradio.rs/download/playlist.pls" );
+				ClearChatbox(playerid, 25);
+				RegisterShow(playerid);
+	        	PI[ playerid ][ pLevel] = AM[amRegLevel];
+	        	SaveAccount(playerid);
+			}
+			return true;
+		}
+		if( PI[ playerid ][ pJailed ] == 1)
+		{
+			jasenko_Ucitaj_Objekte(playerid, 10);
+			TogglePlayerControllable( playerid, 0 );
+			new djura = random(sizeof(gZatvorSpawn));
+			Morelli_SetPlayerPos(playerid, gZatvorSpawn[djura][0], gZatvorSpawn[djura][1], gZatvorSpawn[djura][2 ]);
+			FZIgrac[ playerid ] = 0;
+			SetPlayerVirtualWorld(playerid, 0);
+			FZStats(playerid);
+			UsaoInt[ playerid ] = 1;
+			PI[ playerid ][ pCrash ] = 0;
+			return true;
+		}
+		if( PI[ playerid ][ pJailed ] == 2)
+		{
+			SetPlayerInterior(playerid, 0);
+			Morelli_SetPlayerPos(playerid,268.5777,1857.9351,9.8133);
+			SetPlayerWorldBounds(playerid, 337.5694,101.5826,1940.9759,1798.7453);
+			UsaoInt[ playerid ] = 0;
+			SetPlayerVirtualWorld(playerid, 7);
+			PI[ playerid ][ pCrash ] = 0;
+			return true;
+		}
+		if( PI[ playerid ][ pJailed ] == 3)
+		{
+		    jasenko_Ucitaj_Objekte(playerid, 10);
+		    TogglePlayerControllable( playerid, 0 );
+			new djura = random(sizeof(gZatvorSpawn1));
+			Morelli_SetPlayerPos(playerid, gZatvorSpawn1[djura][0], gZatvorSpawn1[djura][1], gZatvorSpawn1[djura][2 ]);
+			FZIgrac[ playerid ] = 0;
+			SetPlayerVirtualWorld(playerid, 0);
+			FZStats(playerid);
+			UsaoInt[ playerid ] = 1;
+			PI[ playerid ][ pCrash ] = 0;
+			return true;
+		}
+		if( PI[ playerid ][ pJailed ] == 4)
+		{
+			SetPlayerInterior(playerid, 0);
+			Morelli_SetPlayerPos(playerid,268.5777,1857.9351,9.8133);
+			SetPlayerWorldBounds(playerid, 337.5694,101.5826,1940.9759,1798.7453);
+			UsaoInt[ playerid ] = 0;
+			PI[ playerid ][ pCrash ] = 0;
+			SetPlayerVirtualWorld(playerid, 15);
+			return true;
+		}
+		if( PI[ playerid ][ pJailed ] == 5)
+		{
+			SetPlayerInterior(playerid, 0);
+			Morelli_SetPlayerPos(playerid,1481.6906, -1667.4020, 28.3471);
+			UsaoInt[ playerid ] = 0;
+			PI[ playerid ][ pCrash ] = 0;
+			SetPlayerVirtualWorld(playerid, 0);
+			jasenko_Ucitaj_Objekte(playerid, 5);
+			return true;
+		}
+		if( FZIgrac[ playerid ] == 1)
+		{
+	    	Morelli_SetPlayerPos(playerid, -1286.0248,2218.9636,288.0244);
+	    	GiveWeaponToPlayer( playerid, 24, 2000);
+	    	GiveWeaponToPlayer( playerid, 26, 2000);
+			GiveWeaponToPlayer( playerid, 28, 5000);
+			GiveWeaponToPlayer( playerid, 31, 5000);
+			GiveWeaponToPlayer( playerid, 34, 2000);
+			SetPlayerVirtualWorld(playerid, 10);
+  			SetPlayerInterior(playerid, 0);
+  			Morelli_SetPlayerArmour(playerid, 100.0);
+	    	Morelli_SetPlayerHealth(playerid, 100.0);
+	    	PI[ playerid ][ pCrash ] = 0;
+  			jasenko_Ucitaj_Objekte(playerid, 5);
+	    	return true;
+		}
+	    if( UWaru[ playerid ] == 1)
+	    {
+		    if( PI[ playerid ][ pMember ] == org1 || PI[ playerid ][ pLeader ] == org1)
+		    {
+		        Morelli_SetPlayerPos(playerid, 204.4173, 2379.8308, 18.5801);
+		    }
+		    else if( PI[ playerid ][ pMember ] == org2 || PI[ playerid ][ pLeader ] == org2)
+		    {
+		        Morelli_SetPlayerPos(playerid, 223.9908, 2652.2979, 17.9625);
+		    }
+		    Morelli_SetPlayerArmour(playerid, 100.0);
+		    Morelli_SetPlayerHealth(playerid, 100.0);
+		    ResetAllWeapons(playerid);
+		    GiveWeaponToPlayer( playerid, 31, 1000);
+            GiveWeaponToPlayer( playerid, 24, 400);
+            GiveWeaponToPlayer( playerid, 28, 2000);
+            PI[ playerid ][ pCrash ] = 0;
+            return true;
+	    }
+	    if( PI[ playerid ][ pCrash ] == 1)
+		{
+		    Morelli_SetPlayerPos(playerid, PI[ playerid ][ pPosX], PI[ playerid ][ pPosY], PI[ playerid ][ pPosZ ]);
+		    SetPlayerFacingAngle(playerid, PI[ playerid ][ pPosAngle ]);
+		    UsaoInt[ playerid ] = PI[ playerid ][ pPosUsao];
+		    UsaoFirma[ playerid ] = PI[ playerid ][ pFirmaUsao];
+		    SetPlayerInterior(playerid, PI[ playerid ][ pPosInt ]);
+		    SetPlayerVirtualWorld(playerid, PI[ playerid ][ pPosVW ]);
+		    SetCameraBehindPlayer( playerid );
+		    jasenko_Ucitaj_Objekte(playerid, 5);
+		    GameTextForPlayer( playerid, "~y~Zbog crasha ste~n~vraceni na staru poziciju!", 5000, 1);
+		    KillTimer( novitimer[ playerid ]);
+		    novitimer[ playerid ] = SetTimerEx("CrashCao", 1000, false, "i", playerid);
+		    Morelli_SetPlayerHealth(playerid, PI[ playerid ][ pCHP ]);
+            Morelli_SetPlayerArmour(playerid, PI[ playerid ][ pCArmour ]);
+		    return true;
+		}
+		if( AM[amOldPos] == 1)
+		{
+		    Morelli_SetPlayerPos(playerid, PI[ playerid ][ pPosX], PI[ playerid ][ pPosY], PI[ playerid ][ pPosZ ]);
+		    SetPlayerFacingAngle(playerid, PI[ playerid ][ pPosAngle ]);
+		    UsaoInt[ playerid ] = PI[ playerid ][ pPosUsao];
+		    UsaoFirma[ playerid ] = PI[ playerid ][ pFirmaUsao];
+		    SetPlayerInterior(playerid, PI[ playerid ][ pPosInt ]);
+		    SetPlayerVirtualWorld(playerid, PI[ playerid ][ pPosVW ]);
+		    SetCameraBehindPlayer( playerid );
+		    jasenko_Ucitaj_Objekte(playerid, 6);
+		    GameTextForPlayer( playerid, "~y~Vraceni ste~n~na staru poziciju!", 5000, 1);
+		    Morelli_SetPlayerHealth(playerid, PI[ playerid ][ pCHP ]);
+            Morelli_SetPlayerArmour(playerid, PI[ playerid ][ pCArmour ]);
+		    return true;
+		}
+		if( AM[amOldPos] == 0)
+	    {
+			new house = PI[ playerid ][ pKljucKuce];
+			if( house != 9999 && PI[ playerid ][ pSpawnChange] == 1)
+			{
+				SetPlayerInterior(playerid,HI[house][hInt ]);
+				SetPlayerVirtualWorld(playerid,HI[house][hVW ]);
+				Morelli_SetPlayerPos(playerid, HI[house][hIzlazX], HI[house][hIzlazY],HI[house][hIzlazZ ]);
+				jasenko_Ucitaj_Objekte(playerid, 7);
+				UsaoInt[ playerid ] = 1;
+				return true;
+			}
+			new stan = PI[ playerid ][ pKljucStana];
+			if( stan != 9999 && PI[ playerid ][ pSpawnChange] == 2)
+			{
+				SetPlayerInterior(playerid,SI[stan][sInt ]);
+				SetPlayerVirtualWorld(playerid,SI[stan][sVW ]);
+				Morelli_SetPlayerPos(playerid, SI[stan][sIzlazX], SI[stan][sIzlazY],SI[stan][sIzlazZ ]);
+				UsaoInt[ playerid ] = 1;
+				jasenko_Ucitaj_Objekte(playerid, 7);
+				return true;
+			}
+			new vik = PI[ playerid ][ pKljucVikendice];
+			if( vik != 9999 && PI[ playerid ][ pSpawnChange] == 4)
+			{
+				SetPlayerInterior(playerid,VI[vik][vInt ]);
+				SetPlayerVirtualWorld(playerid,VI[vik][vVW ]);
+				Morelli_SetPlayerPos(playerid, VI[vik][vIzlazX], VI[vik][vIzlazY],VI[vik][vIzlazZ ]);
+				jasenko_Ucitaj_Objekte(playerid, 7);
+				UsaoInt[ playerid ] = 1;
+				return true;
+			}
+			if( PI[ playerid ][ pSpawnChange] == 3)
+			{
+			    if( (PI[ playerid ][ pAdmin] > 0 || PI[ playerid ][ pGameMaster] > 0) && PI[ playerid ][ pLeader ] == 0)
+			    {
+			    	Morelli_SetPlayerPos(playerid, -2446.9099,523.0221,30.2897);
+					SetCameraBehindPlayer( playerid );
+					SetPlayerFacingAngle(playerid, 270.0);
+					return true;
+			    }
+				else if( PI[ playerid ][ pMember ] == 1 || PI[ playerid ][ pLeader ] == 1)
+				{
+					jasenko_Ucitaj_Objekte(playerid, 5);
+					TogglePlayerControllable( playerid, 0 );
+					SetCameraBehindPlayer( playerid );
+					UsaoInt[ playerid ] = 1;
+					SetPlayerFacingAngle(playerid, 270.0);
+					Morelli_SetPlayerPos(playerid, 1551.5724,-1654.9489,1723.1050);
+					SetPlayerVirtualWorld(playerid, 0);
+					SetPlayerFacingAngle(playerid, 200.0);
+					return true;
+				}
+				else if( PI[ playerid ][ pMember ] == 3 || PI[ playerid ][ pLeader ] == 3)
+				{
+				    jasenko_Ucitaj_Objekte(playerid, 5);
+					TogglePlayerControllable( playerid, 0 );
+					Morelli_SetPlayerPos(playerid, 219.1013,69.7808,1005.0391);
+					SetCameraBehindPlayer( playerid );
+					UsaoInt[ playerid ] = 1;
+					SetPlayerVirtualWorld(playerid, 0);
+					SetPlayerInterior(playerid, 6);
+					SetPlayerFacingAngle(playerid, 270.0);
+				}
+				else if( PI[ playerid ][ pMember ] == 9 || PI[ playerid ][ pLeader ] == 9)
+				{
+				    jasenko_Ucitaj_Objekte(playerid, 5);
+					TogglePlayerControllable( playerid, 0 );
+					Morelli_SetPlayerPos(playerid, 2148.5720,-1493.8833,-10.8741);
+					SetCameraBehindPlayer( playerid );
+					UsaoInt[ playerid ] = 1;
+					SetPlayerVirtualWorld(playerid, 2);
+				}
+				else if( PI[ playerid ][ pMember ] == 12 || PI[ playerid ][ pLeader ] == 12)
+				{
+				    jasenko_Ucitaj_Objekte(playerid, 5);
+				    UsaoInt[ playerid ] = 1;
+					TogglePlayerControllable( playerid, 0 );
+					Morelli_SetPlayerPos(playerid, 2535.8596,-1680.6371,-4.5941);
+					SetCameraBehindPlayer( playerid );
+					SetPlayerVirtualWorld(playerid, 2);
+				}
+				else if( PI[ playerid ][ pMember ] == 8 || PI[ playerid ][ pLeader ] == 8)
+				{
+				    jasenko_Ucitaj_Objekte(playerid, 5);
+					TogglePlayerControllable( playerid, 0 );
+					UsaoInt[ playerid ] = 1;
+					Morelli_SetPlayerPos(playerid, 2151.3738,-2274.0515,-7.1541);
+					SetCameraBehindPlayer( playerid );
+					SetPlayerFacingAngle(playerid, 55.2001);
+					SetPlayerVirtualWorld(playerid, 2);
+				}
+				else if( PI[ playerid ][ pMember ] == 11 || PI[ playerid ][ pLeader ] == 11)
+				{
+				    jasenko_Ucitaj_Objekte(playerid, 5);
+				    UsaoInt[ playerid ] = 1;
+					TogglePlayerControllable( playerid, 0 );
+					Morelli_SetPlayerPos(playerid, -1093.5750,-1621.1646,5221.5859);
+					SetCameraBehindPlayer( playerid );
+					SetPlayerVirtualWorld(playerid, 2);
+					SetPlayerFacingAngle(playerid, 98.6283);
+				}
+				else if( PI[ playerid ][ pMember ] == 10 || PI[ playerid ][ pLeader ] == 10)
+				{
+					Morelli_SetPlayerPos(playerid, 1924.5188,-1533.0229,503.5332);
+					SetCameraBehindPlayer( playerid );
+					SetPlayerFacingAngle(playerid, 270);
+					jasenko_Ucitaj_Objekte(playerid, 5);
+					UsaoInt[ playerid ] = 1;
+					IntBlack(playerid);
+					SetPlayerVirtualWorld(playerid, 2);
+				}
+				else if( PI[ playerid ][ pMember ] == 6 || PI[ playerid ][ pLeader ] == 6)
+				{
+				    Morelli_SetPlayerPos(playerid, -649.4787,1630.7510,749.6259);
+					SetCameraBehindPlayer( playerid );
+					SetPlayerFacingAngle(playerid, 90);
+					jasenko_Ucitaj_Objekte(playerid, 5);
+					UsaoInt[ playerid ] = 1;
+					SetPlayerVirtualWorld(playerid, 2);
+				}
+				else if( PI[ playerid ][ pMember ] == 4 || PI[ playerid ][ pLeader ] == 4)
+				{
+				    Morelli_SetPlayerPos(playerid, 1778.9904,2518.2598,-83.4781);
+					SetCameraBehindPlayer( playerid );
+					SetPlayerFacingAngle(playerid, 151);
+					jasenko_Ucitaj_Objekte(playerid, 5);
+					SetPlayerVirtualWorld(playerid, 0);
+					UsaoInt[ playerid ] = 1;
+				}
+				else if( PI[ playerid ][ pMember ] == 2 || PI[ playerid ][ pLeader ] == 2)
+				{
+				    Morelli_SetPlayerPos(playerid, 199.3654,122.3869,963.1859);
+					SetCameraBehindPlayer( playerid );
+					SetPlayerFacingAngle(playerid, 320);
+					jasenko_Ucitaj_Objekte(playerid, 5);
+					UsaoInt[ playerid ] = 1;
+					SetPlayerVirtualWorld(playerid, 2);
+				}
+				else if( PI[ playerid ][ pMember ] == 7 || PI[ playerid ][ pLeader ] == 7)
+				{
+				    Morelli_SetPlayerPos(playerid, -647.6625,1594.1946,1028.2859);
+					SetCameraBehindPlayer( playerid );
+					jasenko_Ucitaj_Objekte(playerid, 5);
+					UsaoInt[ playerid ] = 1;
+					SetPlayerVirtualWorld(playerid, 2);
+				}
+				else if( PI[ playerid ][ pMember ] == 13 || PI[ playerid ][ pLeader ] == 13)
+				{
+				    Morelli_SetPlayerPos(playerid, 1514.0436,-700.6664,63.8459);
+					SetCameraBehindPlayer( playerid );
+					SetPlayerFacingAngle(playerid, 85);
+					jasenko_Ucitaj_Objekte(playerid, 5);
+					UsaoInt[ playerid ] = 1;
+					SetPlayerVirtualWorld(playerid, 2);
+				}
+				else if( PI[ playerid ][ pMember ] == 14 || PI[ playerid ][ pLeader ] == 14)
+				{
+				    Morelli_SetPlayerPos(playerid, 2034.3278,2228.8818,720.6359);
+					SetCameraBehindPlayer( playerid );
+					SetPlayerFacingAngle(playerid, 150);
+					jasenko_Ucitaj_Objekte(playerid, 5);
+					UsaoInt[ playerid ] = 1;
+
+					SetPlayerVirtualWorld(playerid, 2);
+				}
+				else if( PI[ playerid ][ pMember ] == 15 || PI[ playerid ][ pLeader ] == 15)
+				{
+    				Morelli_SetPlayerPos(playerid, 1463.7328,-2227.6736,13.5469);
+				    SetPlayerFacingAngle(playerid, 0);
+					SetCameraBehindPlayer( playerid );
+				}
+				else if( PI[ playerid ][ pMember ] == 5 || PI[ playerid ][ pLeader ] == 5)
+				{
+				    Morelli_SetPlayerPos(playerid, 356.1859,209.3599,1008.3828);
+					SetCameraBehindPlayer( playerid );
+					SetPlayerInterior(playerid, 3);
+					UsaoInt[ playerid ] = 1;
+					SetPlayerFacingAngle(playerid, 178.4666);
+					SetPlayerVirtualWorld(playerid, 2);
+				}
+				else if( PI[ playerid ][ pGradonacelnik] == 1 || PI[ playerid ][ pSecurity] == 1 || PI[ playerid ][ pVozac] == 1)
+				{
+				    Morelli_SetPlayerPos(playerid, 2313.2266,-8.4647,26.7422);
+					SetCameraBehindPlayer( playerid );
+					SetPlayerInterior(playerid, 3);
+					UsaoInt[ playerid ] = 1;
+					SetPlayerFacingAngle(playerid, 269.3021);
+					SetPlayerVirtualWorld(playerid, 2);
+				}
+				else
+				{
+					Morelli_SetPlayerPos(playerid, 708.2128,-1371.1146,13.4025);
+					SetPlayerFacingAngle(playerid, 178.0254);
+		            SetPlayerVirtualWorld(playerid, 0);
+					SetPlayerInterior(playerid, 0);
+					return true;
+				}
+			}
+		}
+	}
+	return true;
+}
+// ========================================================================== //
+_callback: ProxDetectorS(Float:radi, playerid, targetid)
+{
+    if( IsPlayerConnected(playerid) && IsPlayerConnected(targetid))
+	{
+		new Float:posx, Float:posy, Float:posz;
+		new Float:oldposx, Float:oldposy, Float:oldposz;
+		new Float:tempposx, Float:tempposy, Float:tempposz;
+		GetPlayerPos(playerid, oldposx, oldposy, oldposz);
+		//radi = 2.0; //Trigger Radius
+		GetPlayerPos(targetid, posx, posy, posz);
+		tempposx = (oldposx -posx);
+		tempposy = (oldposy -posy);
+		tempposz = (oldposz -posz);
+		//printf("DEBUG: X:%f Y:%f Z:%f",posx,posy,posz);
+		if (((tempposx < radi) && (tempposx > -radi)) && ((tempposy < radi) && (tempposy > -radi)) && ((tempposz < radi) && (tempposz > -radi)))
+		{
+			return true;
+		}
+	}
+	return false;
+}
+// ========================================================================== //
+_callback: ProxDetectorOOC(Float:radi, playerid, string[],col1,col2,col3,col4,col5)
+{
+	if( IsPlayerConnected( playerid ))
+	{
+	    if( TV[ playerid ] == 0)
+	    {
+			new Float:posx, Float:posy, Float:posz;
+			new Float:oldposx, Float:oldposy, Float:oldposz;
+			new Float:tempposx, Float:tempposy, Float:tempposz;
+			GetPlayerPos(playerid, oldposx, oldposy, oldposz);
+			for(new i = 0; i < MAX_PLAYERS; i++)
+			{
+			    if( IsPlayerConnected(i))
+				{
+					if( IsPlayerConnected(i) && (GetPlayerVirtualWorld(playerid) == GetPlayerVirtualWorld(i)))
+					{
+					    if( UlogovanIgrac[ i ] == 1)
+					    {
+					        if( togooc[ i ] == 0)
+					        {
+								GetPlayerPos(i, posx, posy, posz);
+								tempposx = (oldposx -posx);
+								tempposy = (oldposy -posy);
+								tempposz = (oldposz -posz);
+								if (((tempposx < radi/16) && (tempposx > -radi/16)) && ((tempposy < radi/16) && (tempposy > -radi/16)) && ((tempposz < radi/16) && (tempposz > -radi/16)))
+								{
+									SCM(i, col1, string);
+								}
+								else if (((tempposx < radi/8) && (tempposx > -radi/8)) && ((tempposy < radi/8) && (tempposy > -radi/8)) && ((tempposz < radi/8) && (tempposz > -radi/8)))
+								{
+									SCM(i, col2, string);
+								}
+								else if (((tempposx < radi/4) && (tempposx > -radi/4)) && ((tempposy < radi/4) && (tempposy > -radi/4)) && ((tempposz < radi/4) && (tempposz > -radi/4)))
+								{
+									SCM(i, col3, string);
+								}
+								else if (((tempposx < radi/2) && (tempposx > -radi/2)) && ((tempposy < radi/2) && (tempposy > -radi/2)) && ((tempposz < radi/2) && (tempposz > -radi/2)))
+								{
+									SCM(i, col4, string);
+								}
+								else if (((tempposx < radi) && (tempposx > -radi)) && ((tempposy < radi) && (tempposy > -radi)) && ((tempposz < radi) && (tempposz > -radi)))
+								{
+									SCM(i, col5, string);
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	return true;
+}
+// ========================================================================== //
+_callback: ProxDetector(Float:radi, playerid, string[],col1,col2,col3,col4,col5)
+{
+	if( IsPlayerConnected( playerid ))
+	{
+	    if( TV[ playerid ] == 0)
+	    {
+			new Float:posx, Float:posy, Float:posz;
+			new Float:oldposx, Float:oldposy, Float:oldposz;
+			new Float:tempposx, Float:tempposy, Float:tempposz;
+			GetPlayerPos(playerid, oldposx, oldposy, oldposz);
+			for(new i = 0; i < MAX_PLAYERS; i++)
+			{
+			    if( IsPlayerConnected(i))
+				{
+					if( IsPlayerConnected(i) && (GetPlayerVirtualWorld(playerid) == GetPlayerVirtualWorld(i)))
+					{
+					    if( UlogovanIgrac[ i ] == 1)
+					    {
+							GetPlayerPos(i, posx, posy, posz);
+							tempposx = (oldposx -posx);
+							tempposy = (oldposy -posy);
+							tempposz = (oldposz -posz);
+							if (((tempposx < radi/16) && (tempposx > -radi/16)) && ((tempposy < radi/16) && (tempposy > -radi/16)) && ((tempposz < radi/16) && (tempposz > -radi/16)))
+							{
+								SCM(i, col1, string);
+							}
+							else if (((tempposx < radi/8) && (tempposx > -radi/8)) && ((tempposy < radi/8) && (tempposy > -radi/8)) && ((tempposz < radi/8) && (tempposz > -radi/8)))
+							{
+								SCM(i, col2, string);
+							}
+							else if (((tempposx < radi/4) && (tempposx > -radi/4)) && ((tempposy < radi/4) && (tempposy > -radi/4)) && ((tempposz < radi/4) && (tempposz > -radi/4)))
+							{
+								SCM(i, col3, string);
+							}
+							else if (((tempposx < radi/2) && (tempposx > -radi/2)) && ((tempposy < radi/2) && (tempposy > -radi/2)) && ((tempposz < radi/2) && (tempposz > -radi/2)))
+							{
+								SCM(i, col4, string);
+							}
+							else if (((tempposx < radi) && (tempposx > -radi)) && ((tempposy < radi) && (tempposy > -radi)) && ((tempposz < radi) && (tempposz > -radi)))
+							{
+								SCM(i, col5, string);
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	return true;
+}
+// ========================================================================== //
+_callback: strreplace(string[], find, replace)
+{
+    for(new i=0; string[ i ]; i++)
+    {
+        if( string[ i ] == find)
+        {
+            string[ i ] = replace;
+        }
+    }
+}
+// ========================================================================== //
+stock GetName( playerid )
+{
+	new name[24];
+	GetPlayerName(playerid,name,24);
+	strreplace(name, '_', ' ');
+	return name;
+}
+// ========================================================================== //
+stock GetNameEx(playerid)
+{
+	new name[24];
+	GetPlayerName(playerid,name,24);
+	return name;
+}
+// ========================================================================== //
+_callback: ClearChatbox(playerid, lines)
+{
+	if (IsPlayerConnected(playerid))
+	{
+		for(new i=0; i<lines; i++)
+		{
+			SCM( playerid, SIVA, " " );
+		}
+	}
+	return true;
+}
+// ========================================================================== //
+stock SacuvajNovePromene(playerid)
+{
+	if( IsPlayerConnected( playerid ))
+	{
+		if( UlogovanIgrac[ playerid ] == 1 )
+		{
+	    	new INI:File = INI_Open(UserPath(playerid));
+	    	INI_SetTag(File,"Informacije" );
+	    	INI_WriteInt( File, "Password", PI[ playerid ][ pPassword ]);
+	   		INI_WriteInt( File, "Cash",PI[ playerid ][ pCash ]);
+	   		INI_WriteInt( File, "Admin",PI[ playerid ][ pAdmin ]);
+	   		INI_WriteInt( File, "Level",PI[ playerid ][ pLevel ]);
+	   		INI_WriteInt( File, "Skin",PI[ playerid ][ pSkin ]);
+	   		INI_WriteInt( File, "Reg",PI[ playerid ][ pReg ]);
+	    	INI_WriteInt( File, "Member",PI[ playerid ][ pMember ]);
+	   		INI_WriteInt( File, "Leader",PI[ playerid ][ pLeader  ]);
+	   		INI_WriteInt( File, "Godine",PI[ playerid ][ pGodine ]);
+	   		INI_WriteInt( File, "Pol",PI[ playerid ][ pPol ]);
+	   		INI_WriteString(File,"Mail",PI[ playerid ][ pMail ]);
+	   		INI_WriteInt( File, "GameMaster",PI[ playerid ][ pGameMaster ]);
+	   		INI_WriteInt( File, "Exp",PI[ playerid ][ pExp ]);
+	   		INI_WriteInt( File, "Plata",PI[ playerid ][ pPlata ]);
+		 	INI_WriteInt( File, "Account",PI[ playerid ][ pAccount ]);
+	   		INI_WriteInt( File, "Sati",PI[ playerid ][ pSati ]);
+	   		INI_WriteInt( File, "Otkaz",PI[ playerid ][ pOtkaz ]);
+			INI_WriteInt( File, "PlataPoen",PI[ playerid ][ pPlataPoen ]);
+			INI_WriteInt( File, "KljucKuce",PI[ playerid ][ pKljucKuce ]);
+			INI_WriteInt( File, "KljucImanja",PI[ playerid ][ pKljucImanja ]);
+		    INI_WriteInt( File, "KljucStana",PI[ playerid ][ pKljucStana ]);
+	 		INI_WriteInt( File, "KljucFirme",PI[ playerid ][ pKljucFirme ]);
+			INI_WriteInt( File, "Jailed",PI[ playerid ][ pJailed ]);
+			INI_WriteInt( File, "JailTime",PI[ playerid ][ pJailTime ]);
+			INI_WriteInt( File, "BorbeniStil",PI[ playerid ][ pBorbeniStil ]);
+			INI_WriteInt( File, "GunDozvola",PI[ playerid ][ pGunDozvola ]);
+			INI_WriteInt( File, "Cigare",PI[ playerid ][ pCigare ]);
+			INI_WriteInt( File, "Upaljac",PI[ playerid ][ pUpaljac ]);
+			INI_WriteInt( File, "Kanap",PI[ playerid ][ pKanap ]);
+			INI_WriteInt( File, "Naocare",PI[ playerid ][ pNaocare ]);
+			INI_WriteInt( File, "KolaDoz",PI[ playerid ][ pKolaDoz ]);
+			INI_WriteInt( File, "FlyDoz",PI[ playerid ][ pFlyDoz ]);
+			INI_WriteInt( File, "BrodDoz",PI[ playerid ][ pBrodDoz ]);
+			INI_WriteInt( File, "Zlocin",PI[ playerid ][ pZlocin ]);
+			INI_WriteInt( File, "Marama",PI[ playerid ][ pMarama ]);
+			INI_WriteInt( File, "Sat",PI[ playerid ][ pSat ]);
+			INI_WriteInt( File, "Kacket",PI[ playerid ][ pKacket ]);
+			INI_WriteInt( File, "LottoNr1",PI[ playerid ][ pLottoNr1 ]);
+			INI_WriteInt( File, "LottoNr2",PI[ playerid ][ pLottoNr2 ]);
+			INI_WriteInt( File, "LottoNr3",PI[ playerid ][ pLottoNr3 ]);
+			INI_WriteInt( File, "LottoNr4",PI[ playerid ][ pLottoNr4 ]);
+			INI_WriteInt( File, "LottoNr5",PI[ playerid ][ pLottoNr5 ]);
+			INI_WriteInt( File, "LottoNr6",PI[ playerid ][ pLottoNr6 ]);
+			INI_WriteInt( File, "LottoNr7",PI[ playerid ][ pLottoNr7 ]);
+	   		INI_WriteInt( File, "Kazna",PI[ playerid ][ pKazna ]);
+	   		INI_WriteInt( File, "Pasos",PI[ playerid ][ pPasos ]);
+	   		INI_WriteInt( File, "Imenik",PI[ playerid ][ pImenik ]);
+	   		INI_WriteInt( File, "Mobilni",PI[ playerid ][ pMobilni ]);
+	   		INI_WriteInt( File, "MobKredit",PI[ playerid ][ pMobKredit ]);
+	   		INI_WriteInt( File, "Kills",PI[ playerid ][ pKills ]);
+	   		INI_WriteInt( File, "Deaths",PI[ playerid ][ pDeaths ]);
+	   		INI_WriteInt( File, "GM",PI[ playerid ][ pVIP ]);
+	   		INI_WriteInt( File, "Job",PI[ playerid ][ pJob  ]);
+	   		INI_WriteInt( File, "PinKod",PI[ playerid ][ pPinKod ]);
+	   		INI_WriteInt( File, "Drugs",PI[ playerid ][ pDrugs ]);
+	   		INI_WriteInt( File, "Vozilo1",PI[ playerid ][ pVozilo1 ]);
+	   		INI_WriteInt( File, "Vozilo2",PI[ playerid ][ pVozilo2 ]);
+	    	INI_WriteInt( File, "Vozilo3",PI[ playerid ][ pVozilo3 ]);
+	    	INI_WriteInt( File, "GKartica",PI[ playerid ][ pGKartica ]);
+	    	INI_WriteInt( File, "SpawnChange",PI[ playerid ][ pSpawnChange ]);
+	    	INI_WriteInt( File, "KljucGaraze",PI[ playerid ][ pKljucGaraze ]);
+		    INI_WriteInt( File, "KljucTrafike",PI[ playerid ][ pKljucTrafike ]);
+		    INI_WriteInt( File, "Zlato",PI[ playerid ][ pZlato ]);
+		    INI_WriteInt( File, "Alat",PI[ playerid ][ pAlat ]);
+		    INI_WriteInt( File, "Poklon",PI[ playerid ][ pPoklon ]);
+		    INI_WriteInt( File, "Lek",PI[ playerid ][ pLek ]);
+		    INI_WriteInt( File, "Radio",PI[ playerid ][ pRadio ]);
+		    INI_WriteInt( File, "Bolest",PI[ playerid ][ pBolest ]);
+		    INI_WriteInt( File, "Code",PI[ playerid ][ pCode ]);
+		    INI_WriteInt( File, "KazinoNr",PI[ playerid ][ pKazinoNr ]);
+		    INI_WriteInt( File, "ZadnjiY",PI[ playerid ][ pZadnjiY ]);
+			INI_WriteInt( File, "ZadnjiM",PI[ playerid ][ pZadnjiM ]);
+			INI_WriteInt( File, "ZadnjiD",PI[ playerid ][ pZadnjiD ]);
+			INI_WriteInt( File, "Arrested",PI[ playerid ][ pArrested ]);
+			INI_WriteInt( File, "Rank",PI[ playerid ][ pRank ]);
+			INI_WriteInt( File, "Gorivo",PI[ playerid ][ pGorivo ]);
+			INI_WriteInt( File, "InvWeapon",PI[ playerid ][ pInvWeapon ]);
+			INI_WriteInt( File, "InvAmmo",PI[ playerid ][ pInvAmmo ]);
+			INI_WriteInt( File, "Mats",PI[ playerid ][ pMats ]);
+			INI_WriteInt( File, "Warns",PI[ playerid ][ pWarns ]);
+			INI_WriteInt( File, "Kosa",PI[ playerid ][ pKosa ]);
+			INI_WriteInt( File, "Snaga",PI[ playerid ][ pSnaga ]);
+			INI_WriteInt( File, "Inteligencija",PI[ playerid ][ pInteligencija ]);
+			INI_WriteInt( File, "Spretnost",PI[ playerid ][ pSpretnost ]);
+			INI_WriteInt( File, "GPS",PI[ playerid ][ pGPS ]);
+			INI_WriteInt( File, "Torba",PI[ playerid ][ pTorba ]);
+			INI_WriteInt( File, "Racunar",PI[ playerid ][ pRacunar ]);
+			INI_WriteInt( File, "Hleb",PI[ playerid ][ pHleb ]);
+			INI_WriteInt( File, "Pizza",PI[ playerid ][ pPizza ]);
+			INI_WriteInt( File, "Kola",PI[ playerid ][ pKola ]);
+			INI_WriteInt( File, "Mleko",PI[ playerid ][ pMleko ]);
+			INI_WriteInt( File, "Sendvic",PI[ playerid ][ pSendvic ]);
+			INI_WriteInt( File, "Promoter",PI[ playerid ][ pPromoter ]);
+			INI_WriteInt( File, "BankKredit",PI[ playerid ][ pBankKredit ]);
+			INI_WriteInt( File, "Ipovana",PI[ playerid ][ pIpovana ]);
+			INI_WriteInt( File, "Wanted",PI[ playerid ][ pWanted ]);
+			INI_WriteInt( File, "LTA",PI[ playerid ][ pLTA ]);
+			INI_WriteInt( File, "Suspend",PI[ playerid ][ pSuspend ]);
+			INI_WriteInt( File, "IJob",PI[ playerid ][ pIJob ]);
+			INI_WriteInt( File, "Kaciga",PI[ playerid ][ pKaciga ]);
+			INI_WriteInt( File, "MemberEx",PI[ playerid ][ pMemberEx ]);
+			INI_WriteInt( File, "SkinEx",PI[ playerid ][ pSkinEx ]);
+			INI_WriteInt( File, "LeaderEx",PI[ playerid ][ pLeaderEx ]);
+			INI_WriteInt( File, "FZKills",PI[ playerid ][ pFZKills ]);
+			INI_WriteInt( File, "FZDeaths",PI[ playerid ][ pFZDeaths ]);
+			INI_WriteInt( File, "VIPDan",PI[ playerid ][ pVIPDan ]);
+			INI_WriteInt( File, "VIPMesec",PI[ playerid ][ pVIPMesec ]);
+			INI_WriteInt( File, "VIPGodina",PI[ playerid ][ pVIPGodina ]);
+			INI_WriteInt( File, "Ogrlice",PI[ playerid ][ pOgrlice ]);
+			INI_WriteInt( File, "Slike",PI[ playerid ][ pSlike ]);
+			INI_WriteInt( File, "Mute",PI[ playerid ][ pMute ]);
+			INI_WriteInt( File, "VMute",PI[ playerid ][ pVMute ]);
+			INI_WriteInt( File, "Novcanik",PI[ playerid ][ pNovcanik ]);
+			INI_WriteInt( File, "RPP",PI[ playerid ][ pRPP ]);
+			INI_WriteInt( File, "Oglasnik",PI[ playerid ][ pOglasnik ]);
+			INI_WriteInt( File, "Ribe",PI[ playerid ][ pRibe ]);
+			INI_WriteInt( File, "Swat",PI[ playerid ][ pSwat ]);
+			INI_WriteInt( File, "Kruska",PI[ playerid ][ pKruska ]);
+			INI_WriteInt( File, "Jabuka",PI[ playerid ][ pJabuka ]);
+			INI_WriteInt( File, "Sljiva",PI[ playerid ][ pSljiva ]);
+			INI_WriteInt( File, "DrvoKruska",PI[ playerid ][ pDrvoKruska ]);
+			INI_WriteInt( File, "DrvoJabuka",PI[ playerid ][ pDrvoJabuka ]);
+			INI_WriteInt( File, "DrvoSljiva",PI[ playerid ][ pDrvoSljiva ]);
+			INI_WriteInt( File, "KontejnerVreme",PI[ playerid ][ KontejnerVreme ]);
+			INI_WriteInt( File, "GrebGr",PI[ playerid ][ pGrebGr ]);
+			INI_WriteInt( File, "Klesta",PI[ playerid ][ pKlesta ]);
+			INI_WriteInt( File, "Kartica",PI[ playerid ][ pKartica ]);
+			INI_WriteInt( File, "Sraf",PI[ playerid ][ pSraf ]);
+			INI_WriteFloat(File,"PosX",PI[ playerid ][ pPosX ]);
+			INI_WriteFloat(File,"PosY",PI[ playerid ][ pPosY ]);
+			INI_WriteFloat(File,"PosZ",PI[ playerid ][ pPosZ ]);
+			INI_WriteFloat(File,"PosAngle",PI[ playerid ][ pPosAngle ]);
+			INI_WriteInt( File, "PosVW",PI[ playerid ][ pPosVW ]);
+			INI_WriteInt( File, "PosInt",PI[ playerid ][ pPosInt ]);
+			INI_WriteInt( File, "PosUsao",PI[ playerid ][ pPosUsao ]);
+			INI_WriteInt( File, "ASlot",PI[ playerid ][ pASlot ]);
+			INI_WriteInt( File, "SSlot",PI[ playerid ][ pSSlot ]);
+			INI_WriteInt( File, "Gun1",PI[ playerid ][ pGun1 ]);
+			INI_WriteInt( File, "Gun2",PI[ playerid ][ pGun2 ]);
+			INI_WriteInt( File, "Gun3",PI[ playerid ][ pGun3 ]);
+			INI_WriteInt( File, "Gun4",PI[ playerid ][ pGun4 ]);
+			INI_WriteInt( File, "Ammo1",PI[ playerid ][ pAmmo1 ]);
+			INI_WriteInt( File, "Ammo2",PI[ playerid ][ pAmmo2 ]);
+			INI_WriteInt( File, "Ammo3",PI[ playerid ][ pAmmo3 ]);
+			INI_WriteInt( File, "Ammo4",PI[ playerid ][ pAmmo4 ]);
+			INI_WriteInt( File, "Crash",PI[ playerid ][ pCrash ]);
+			INI_WriteInt( File, "KljucVikendice",PI[ playerid ][ pKljucVikendice ]);
+			INI_WriteInt( File, "Penzija",PI[ playerid ][ pPenzija ]);
+			INI_WriteInt( File, "Married",PI[ playerid ][ pMarried ]);
+			INI_WriteString(File,"MarriedTo",PI[ playerid ][ pMarriedTo ]);
+			INI_WriteInt( File, "Reaction",PI[ playerid ][ pReaction ]);
+			INI_WriteInt( File, "MSlot",PI[ playerid ][ pMSlot ]);
+			INI_WriteInt( File, "Akcenat",PI[ playerid ][ pAkcenat ]);
+			INI_WriteInt( File, "OE",PI[ playerid ][ pOE ]);
+			INI_WriteInt( File, "GChat",PI[ playerid ][ pGChat ]);
+			INI_WriteInt( File, "Zica",PI[ playerid ][ pZica ]);
+			INI_WriteInt( File, "Ugovor",PI[ playerid ][ pUgovor ]);
+			INI_WriteInt( File, "Sigurnosni",PI[ playerid ][ pSigurnosni ]);
+			INI_WriteInt( File, "Kofer",PI[ playerid ][ pKofer ]);
+			INI_WriteInt( File, "SkillATM",PI[ playerid ][ pSkillATM ]);
+			INI_WriteInt( File, "SkillPilot",PI[ playerid ][ pSkillPilot ]);
+			INI_WriteInt( File, "SkillKamiondzija",PI[ playerid ][ pSkillKamiondzija ]);
+			INI_WriteInt( File, "Robbing",PI[ playerid ][ pRobbing ]);
+			INI_WriteInt( File, "JackPot",PI[ playerid ][ pJackPot ]);
+			INI_WriteInt( File, "KamionDoz",PI[ playerid ][ pKamionDoz ]);
+			INI_WriteInt( File, "MotorDoz",PI[ playerid ][ pMotorDoz ]);
+			INI_WriteInt( File, "FirmaUsao",PI[ playerid ][ pFirmaUsao ]);
+			INI_WriteInt( File, "DJ",PI[ playerid ][ pDJ ]);
+			INI_WriteInt( File, "YouTuber",PI[ playerid ][ pYouTuber ]);
+			INI_WriteInt( File, "jasenkoRank",PI[ playerid ][ pjasenkoRank ]);
+			INI_WriteInt( File, "Security",PI[ playerid ][ pSecurity ]);
+			INI_WriteInt( File, "Vozac",PI[ playerid ][ pVozac ]);
+			INI_WriteInt( File, "Gradonacelnik",PI[ playerid ][ pGradonacelnik ]);
+			INI_WriteInt( File, "InvWeapon1",PI[ playerid ][ pInvWeapon1 ]);
+			INI_WriteInt( File, "InvAmmo1",PI[ playerid ][ pInvAmmo1 ]);
+			INI_WriteInt( File, "InvWeapon2",PI[ playerid ][ pInvWeapon2 ]);
+			INI_WriteInt( File, "InvAmmo2",PI[ playerid ][ pInvAmmo2 ]);
+			INI_WriteInt( File, "NY",PI[ playerid ][ pNY ]);
+			INI_WriteInt( File, "SigurnosniNew",PI[ playerid ][ pSigurnosniNew ]);
+			INI_WriteInt( File, "Injekcija",PI[ playerid ][ pInjekcija ]);
+			INI_WriteInt( File, "Kokain",PI[ playerid ][ pKokain ]);
+			INI_WriteInt( File, "Heroin",PI[ playerid ][ pHeroin ]);
+			INI_WriteInt( File, "Weed",PI[ playerid ][ pWeed ]);
+			INI_WriteInt( File, "Ectasy",PI[ playerid ][ pEctasy ]);
+			INI_WriteInt( File, "KaznaWarn",PI[ playerid ][ pKaznaWarn ]);
+			INI_WriteInt( File, "Crack",PI[ playerid ][ pCrack ]);
+			INI_WriteInt( File, "WExists",PI[ playerid ][ pWExists ]);
+	        INI_WriteFloat(File,"WX",PI[ playerid ][ pWX ]);
+	        INI_WriteFloat(File,"WY",PI[ playerid ][ pWY ]);
+	        INI_WriteFloat(File,"WZ",PI[ playerid ][ pWZ ]);
+	        INI_WriteInt( File, "WVW",PI[ playerid ][ pWVW ]);
+	        INI_WriteInt( File, "WInt",PI[ playerid ][ pWInt ]);
+	        INI_WriteInt( File, "WValue",PI[ playerid ][ pWValue ]);
+	        INI_WriteInt( File, "WObject",PI[ playerid ][ pWObject ]);
+	        INI_WriteInt( File, "WTimer",PI[ playerid ][ pWTimer ]);
+	        INI_WriteInt( File, "WSeeds",PI[ playerid ][ pWSeeds ]);
+			INI_WriteInt( File, "NajviseOnline",PI[ playerid ][ pNajviseOnline ]);
+			INI_WriteInt( File, "Donator",PI[ playerid ][ pDonator ]);
+			INI_WriteInt( File, "RChan",PI[ playerid ][ pRChan ]);
+			INI_WriteInt( File, "NewRadio",PI[ playerid ][ pNewRadio ]);
+			INI_WriteInt( File, "RAdmin",PI[ playerid ][ pRAdmin ]);
+			INI_WriteInt( File, "Hangar",PI[ playerid ][ pHangar ]);
+			INI_WriteInt( File, "Kaznjen",PI[ playerid ][ pKaznjen ]);
+			INI_WriteInt( File, "TogPhone",PI[ playerid ][ pTogPhone ]);
+			INI_WriteInt( File, "TogCD",PI[ playerid ][ pTogCD ]);
+			INI_WriteInt( File, "MobVrsta",PI[ playerid ][ pMobVrsta ]);
+			INI_WriteInt( File, "MP3",PI[ playerid ][ pMP3 ]);
+			INI_WriteInt( File, "PP",PI[ playerid ][ pPP ]);
+			INI_WriteInt( File, "TogWarns",PI[ playerid ][ pTogWarns ]);
+			INI_WriteInt( File, "PitanjeID",PI[ playerid ][ pPitanjeID ]);
+			INI_WriteString(File,"PitanjeText",PI[ playerid ][ pPitanjeText ]);
+			INI_WriteInt( File, "Meso",PI[ playerid ][ pMeso ]);
+			INI_WriteInt( File, "Vozilo4",PI[ playerid ][ pVozilo4 ]);
+			INI_WriteInt( File, "Slot4",PI[ playerid ][ pSlot4 ]);
+			INI_WriteFloat(File,"CHP",PI[ playerid ][ pCHP ]);
+			INI_WriteFloat(File,"CArmour",PI[ playerid ][ pCArmour ]);
+			INI_WriteInt( File, "Drzava",PI[ playerid ][ pDrzava ]);
+			INI_WriteInt( File, "Boje",PI[ playerid ][ pBoje ]);
+	    	INI_Close(File);
+	    }
+	}
+    return true;
+}
+// ========================================================================== //
+stock SaveAccount(playerid)
+{
+	if( IsPlayerConnected( playerid ))
+	{
+		if( UlogovanIgrac[ playerid ] == 1 )
+		{
+	    	new INI:File = INI_Open(UserPath(playerid));
+	    	INI_SetTag(File,"Informacije" );
+	   		INI_WriteInt( File, "Cash", PI[ playerid ][ pCash ]);
+	   		INI_WriteInt( File, "Admin",PI[ playerid ][ pAdmin ]);
+	   		INI_WriteInt( File, "Level",PI[ playerid ][ pLevel ]);
+	   		INI_WriteInt( File, "Skin",PI[ playerid ][ pSkin ]);
+	   		INI_WriteInt( File, "Reg",PI[ playerid ][ pReg ]);
+	    	INI_WriteInt( File, "Member",PI[ playerid ][ pMember ]);
+	   		INI_WriteInt( File, "Leader",PI[ playerid ][ pLeader  ]);
+	   		INI_WriteInt( File, "Godine",PI[ playerid ][ pGodine ]);
+	   		INI_WriteInt( File, "Pol",PI[ playerid ][ pPol ]);
+	   		INI_WriteString(File,"Mail",PI[ playerid ][ pMail ]);
+	   		INI_WriteInt( File, "GameMaster",PI[ playerid ][ pGameMaster ]);
+	   		INI_WriteInt( File, "Exp",PI[ playerid ][ pExp ]);
+	   		INI_WriteInt( File, "Plata",PI[ playerid ][ pPlata ]);
+		 	INI_WriteInt( File, "Account",PI[ playerid ][ pAccount ]);
+	   		INI_WriteInt( File, "Sati",PI[ playerid ][ pSati ]);
+	   		INI_WriteInt( File, "Otkaz",PI[ playerid ][ pOtkaz ]);
+			INI_WriteInt( File, "PlataPoen",PI[ playerid ][ pPlataPoen ]);
+			INI_WriteInt( File, "KljucKuce",PI[ playerid ][ pKljucKuce ]);
+			INI_WriteInt( File, "KljucImanja",PI[ playerid ][ pKljucImanja ]);
+		    INI_WriteInt( File, "KljucStana",PI[ playerid ][ pKljucStana ]);
+	 		INI_WriteInt( File, "KljucFirme",PI[ playerid ][ pKljucFirme ]);
+			INI_WriteInt( File, "Jailed",PI[ playerid ][ pJailed ]);
+			INI_WriteInt( File, "JailTime",PI[ playerid ][ pJailTime ]);
+			INI_WriteInt( File, "BorbeniStil",PI[ playerid ][ pBorbeniStil ]);
+			INI_WriteInt( File, "GunDozvola",PI[ playerid ][ pGunDozvola ]);
+			INI_WriteInt( File, "Cigare",PI[ playerid ][ pCigare ]);
+			INI_WriteInt( File, "Upaljac",PI[ playerid ][ pUpaljac ]);
+			INI_WriteInt( File, "Kanap",PI[ playerid ][ pKanap ]);
+			INI_WriteInt( File, "Naocare",PI[ playerid ][ pNaocare ]);
+			INI_WriteInt( File, "KolaDoz",PI[ playerid ][ pKolaDoz ]);
+			INI_WriteInt( File, "FlyDoz",PI[ playerid ][ pFlyDoz ]);
+			INI_WriteInt( File, "BrodDoz",PI[ playerid ][ pBrodDoz ]);
+			INI_WriteInt( File, "Zlocin",PI[ playerid ][ pZlocin ]);
+			INI_WriteInt( File, "Marama",PI[ playerid ][ pMarama ]);
+			INI_WriteInt( File, "Sat",PI[ playerid ][ pSat ]);
+			INI_WriteInt( File, "Kacket",PI[ playerid ][ pKacket ]);
+			INI_WriteInt( File, "LottoNr1",PI[ playerid ][ pLottoNr1 ]);
+			INI_WriteInt( File, "LottoNr2",PI[ playerid ][ pLottoNr2 ]);
+			INI_WriteInt( File, "LottoNr3",PI[ playerid ][ pLottoNr3 ]);
+			INI_WriteInt( File, "LottoNr4",PI[ playerid ][ pLottoNr4 ]);
+			INI_WriteInt( File, "LottoNr5",PI[ playerid ][ pLottoNr5 ]);
+			INI_WriteInt( File, "LottoNr6",PI[ playerid ][ pLottoNr6 ]);
+			INI_WriteInt( File, "LottoNr7",PI[ playerid ][ pLottoNr7 ]);
+	   		INI_WriteInt( File, "Kazna",PI[ playerid ][ pKazna ]);
+	   		INI_WriteInt( File, "Pasos",PI[ playerid ][ pPasos ]);
+	   		INI_WriteInt( File, "Imenik",PI[ playerid ][ pImenik ]);
+	   		INI_WriteInt( File, "Mobilni",PI[ playerid ][ pMobilni ]);
+	   		INI_WriteInt( File, "MobKredit",PI[ playerid ][ pMobKredit ]);
+	   		INI_WriteInt( File, "Kills",PI[ playerid ][ pKills ]);
+	   		INI_WriteInt( File, "Deaths",PI[ playerid ][ pDeaths ]);
+	   		INI_WriteInt( File, "GM",PI[ playerid ][ pVIP ]);
+	   		INI_WriteInt( File, "Job",PI[ playerid ][ pJob  ]);
+	   		INI_WriteInt( File, "PinKod",PI[ playerid ][ pPinKod ]);
+	   		INI_WriteInt( File, "Drugs",PI[ playerid ][ pDrugs ]);
+	   		INI_WriteInt( File, "Vozilo1",PI[ playerid ][ pVozilo1 ]);
+	   		INI_WriteInt( File, "Vozilo2",PI[ playerid ][ pVozilo2 ]);
+	    	INI_WriteInt( File, "Vozilo3",PI[ playerid ][ pVozilo3 ]);
+	    	INI_WriteInt( File, "GKartica",PI[ playerid ][ pGKartica ]);
+	    	INI_WriteInt( File, "SpawnChange",PI[ playerid ][ pSpawnChange ]);
+	    	INI_WriteInt( File, "KljucGaraze",PI[ playerid ][ pKljucGaraze ]);
+		    INI_WriteInt( File, "KljucTrafike",PI[ playerid ][ pKljucTrafike ]);
+		    INI_WriteInt( File, "Zlato",PI[ playerid ][ pZlato ]);
+		    INI_WriteInt( File, "Alat",PI[ playerid ][ pAlat ]);
+		    INI_WriteInt( File, "Poklon",PI[ playerid ][ pPoklon ]);
+		    INI_WriteInt( File, "Lek",PI[ playerid ][ pLek ]);
+		    INI_WriteInt( File, "Radio",PI[ playerid ][ pRadio ]);
+		    INI_WriteInt( File, "Bolest",PI[ playerid ][ pBolest ]);
+		    INI_WriteInt( File, "Code",PI[ playerid ][ pCode ]);
+		    INI_WriteInt( File, "KazinoNr",PI[ playerid ][ pKazinoNr ]);
+		    INI_WriteInt( File, "ZadnjiY",PI[ playerid ][ pZadnjiY ]);
+			INI_WriteInt( File, "ZadnjiM",PI[ playerid ][ pZadnjiM ]);
+			INI_WriteInt( File, "ZadnjiD",PI[ playerid ][ pZadnjiD ]);
+			INI_WriteInt( File, "Arrested",PI[ playerid ][ pArrested ]);
+			INI_WriteInt( File, "Rank",PI[ playerid ][ pRank ]);
+			INI_WriteInt( File, "Gorivo",PI[ playerid ][ pGorivo ]);
+			INI_WriteInt( File, "InvWeapon",PI[ playerid ][ pInvWeapon ]);
+			INI_WriteInt( File, "InvAmmo",PI[ playerid ][ pInvAmmo ]);
+			INI_WriteInt( File, "Mats",PI[ playerid ][ pMats ]);
+			INI_WriteInt( File, "Warns",PI[ playerid ][ pWarns ]);
+			INI_WriteInt( File, "Kosa",PI[ playerid ][ pKosa ]);
+			INI_WriteInt( File, "Snaga",PI[ playerid ][ pSnaga ]);
+			INI_WriteInt( File, "Inteligencija",PI[ playerid ][ pInteligencija ]);
+			INI_WriteInt( File, "Spretnost",PI[ playerid ][ pSpretnost ]);
+			INI_WriteInt( File, "GPS",PI[ playerid ][ pGPS ]);
+			INI_WriteInt( File, "Torba",PI[ playerid ][ pTorba ]);
+			INI_WriteInt( File, "Racunar",PI[ playerid ][ pRacunar ]);
+			INI_WriteInt( File, "Hleb",PI[ playerid ][ pHleb ]);
+			INI_WriteInt( File, "Pizza",PI[ playerid ][ pPizza ]);
+			INI_WriteInt( File, "Kola",PI[ playerid ][ pKola ]);
+			INI_WriteInt( File, "Mleko",PI[ playerid ][ pMleko ]);
+			INI_WriteInt( File, "Sendvic",PI[ playerid ][ pSendvic ]);
+			INI_WriteInt( File, "Promoter",PI[ playerid ][ pPromoter ]);
+			INI_WriteInt( File, "BankKredit",PI[ playerid ][ pBankKredit ]);
+			INI_WriteInt( File, "Ipovana",PI[ playerid ][ pIpovana ]);
+			INI_WriteInt( File, "Wanted",PI[ playerid ][ pWanted ]);
+			INI_WriteInt( File, "LTA",PI[ playerid ][ pLTA ]);
+			INI_WriteInt( File, "Suspend",PI[ playerid ][ pSuspend ]);
+			INI_WriteInt( File, "IJob",PI[ playerid ][ pIJob ]);
+			INI_WriteInt( File, "Kaciga",PI[ playerid ][ pKaciga ]);
+			INI_WriteInt( File, "MemberEx",PI[ playerid ][ pMemberEx ]);
+			INI_WriteInt( File, "SkinEx",PI[ playerid ][ pSkinEx ]);
+			INI_WriteInt( File, "LeaderEx",PI[ playerid ][ pLeaderEx ]);
+			INI_WriteInt( File, "FZKills",PI[ playerid ][ pFZKills ]);
+			INI_WriteInt( File, "FZDeaths",PI[ playerid ][ pFZDeaths ]);
+			INI_WriteInt( File, "VIPDan",PI[ playerid ][ pVIPDan ]);
+			INI_WriteInt( File, "VIPMesec",PI[ playerid ][ pVIPMesec ]);
+			INI_WriteInt( File, "VIPGodina",PI[ playerid ][ pVIPGodina ]);
+			INI_WriteInt( File, "Ogrlice",PI[ playerid ][ pOgrlice ]);
+			INI_WriteInt( File, "Slike",PI[ playerid ][ pSlike ]);
+			INI_WriteInt( File, "Mute",PI[ playerid ][ pMute ]);
+			INI_WriteInt( File, "VMute",PI[ playerid ][ pVMute ]);
+			INI_WriteInt( File, "Novcanik",PI[ playerid ][ pNovcanik ]);
+			INI_WriteInt( File, "RPP",PI[ playerid ][ pRPP ]);
+			INI_WriteInt( File, "Oglasnik",PI[ playerid ][ pOglasnik ]);
+			INI_WriteInt( File, "Ribe",PI[ playerid ][ pRibe ]);
+			INI_WriteInt( File, "Swat",PI[ playerid ][ pSwat ]);
+			INI_WriteInt( File, "Kruska",PI[ playerid ][ pKruska ]);
+			INI_WriteInt( File, "Jabuka",PI[ playerid ][ pJabuka ]);
+			INI_WriteInt( File, "Sljiva",PI[ playerid ][ pSljiva ]);
+			INI_WriteInt( File, "DrvoKruska",PI[ playerid ][ pDrvoKruska ]);
+			INI_WriteInt( File, "DrvoJabuka",PI[ playerid ][ pDrvoJabuka ]);
+			INI_WriteInt( File, "DrvoSljiva",PI[ playerid ][ pDrvoSljiva ]);
+			INI_WriteInt( File, "KontejnerVreme",PI[ playerid ][ KontejnerVreme ]);
+			INI_WriteInt( File, "GrebGr",PI[ playerid ][ pGrebGr ]);
+			INI_WriteInt( File, "Klesta",PI[ playerid ][ pKlesta ]);
+			INI_WriteInt( File, "Kartica",PI[ playerid ][ pKartica ]);
+			INI_WriteInt( File, "Sraf",PI[ playerid ][ pSraf ]);
+			INI_WriteFloat(File,"PosX",PI[ playerid ][ pPosX ]);
+			INI_WriteFloat(File,"PosY",PI[ playerid ][ pPosY ]);
+			INI_WriteFloat(File,"PosZ",PI[ playerid ][ pPosZ ]);
+			INI_WriteFloat(File,"PosAngle",PI[ playerid ][ pPosAngle ]);
+			INI_WriteInt( File, "PosVW",PI[ playerid ][ pPosVW ]);
+			INI_WriteInt( File, "PosInt",PI[ playerid ][ pPosInt ]);
+			INI_WriteInt( File, "PosUsao",PI[ playerid ][ pPosUsao ]);
+			INI_WriteInt( File, "ASlot",PI[ playerid ][ pASlot ]);
+			INI_WriteInt( File, "SSlot",PI[ playerid ][ pSSlot ]);
+			INI_WriteInt( File, "Gun1",PI[ playerid ][ pGun1 ]);
+			INI_WriteInt( File, "Gun2",PI[ playerid ][ pGun2 ]);
+			INI_WriteInt( File, "Gun3",PI[ playerid ][ pGun3 ]);
+			INI_WriteInt( File, "Gun4",PI[ playerid ][ pGun4 ]);
+			INI_WriteInt( File, "Ammo1",PI[ playerid ][ pAmmo1 ]);
+			INI_WriteInt( File, "Ammo2",PI[ playerid ][ pAmmo2 ]);
+			INI_WriteInt( File, "Ammo3",PI[ playerid ][ pAmmo3 ]);
+			INI_WriteInt( File, "Ammo4",PI[ playerid ][ pAmmo4 ]);
+			INI_WriteInt( File, "Crash",PI[ playerid ][ pCrash ]);
+			INI_WriteInt( File, "KljucVikendice",PI[ playerid ][ pKljucVikendice ]);
+			INI_WriteInt( File, "Penzija",PI[ playerid ][ pPenzija ]);
+			INI_WriteInt( File, "Married",PI[ playerid ][ pMarried ]);
+			INI_WriteString(File,"MarriedTo",PI[ playerid ][ pMarriedTo ]);
+			INI_WriteInt( File, "Reaction",PI[ playerid ][ pReaction ]);
+			INI_WriteInt( File, "MSlot",PI[ playerid ][ pMSlot ]);
+			INI_WriteInt( File, "Akcenat",PI[ playerid ][ pAkcenat ]);
+			INI_WriteInt( File, "OE",PI[ playerid ][ pOE ]);
+			INI_WriteInt( File, "GChat",PI[ playerid ][ pGChat ]);
+			INI_WriteInt( File, "Zica",PI[ playerid ][ pZica ]);
+			INI_WriteInt( File, "Ugovor",PI[ playerid ][ pUgovor ]);
+			INI_WriteInt( File, "Sigurnosni",PI[ playerid ][ pSigurnosni ]);
+			INI_WriteInt( File, "Kofer",PI[ playerid ][ pKofer ]);
+			INI_WriteInt( File, "SkillATM",PI[ playerid ][ pSkillATM ]);
+			INI_WriteInt( File, "SkillPilot",PI[ playerid ][ pSkillPilot ]);
+			INI_WriteInt( File, "SkillKamiondzija",PI[ playerid ][ pSkillKamiondzija ]);
+			INI_WriteInt( File, "Robbing",PI[ playerid ][ pRobbing ]);
+			INI_WriteInt( File, "JackPot",PI[ playerid ][ pJackPot ]);
+			INI_WriteInt( File, "KamionDoz",PI[ playerid ][ pKamionDoz ]);
+			INI_WriteInt( File, "MotorDoz",PI[ playerid ][ pMotorDoz ]);
+			INI_WriteInt( File, "FirmaUsao",PI[ playerid ][ pFirmaUsao ]);
+			INI_WriteInt( File, "Gradonacelnik",PI[ playerid ][ pGradonacelnik ]);
+			INI_WriteInt( File, "YouTuber",PI[ playerid ][ pYouTuber ]);
+			INI_WriteInt( File, "jasenkoRank",PI[ playerid ][ pjasenkoRank ]);
+   			INI_WriteInt( File, "Security",PI[ playerid ][ pSecurity ]);
+   			INI_WriteInt( File, "Vozac",PI[ playerid ][ pVozac ]);
+			INI_WriteInt( File, "DJ",PI[ playerid ][ pDJ ]);
+			INI_WriteInt( File, "InvWeapon1",PI[ playerid ][ pInvWeapon1 ]);
+			INI_WriteInt( File, "InvAmmo1",PI[ playerid ][ pInvAmmo1 ]);
+			INI_WriteInt( File, "InvWeapon2",PI[ playerid ][ pInvWeapon2 ]);
+			INI_WriteInt( File, "InvAmmo2",PI[ playerid ][ pInvAmmo2 ]);
+			INI_WriteInt( File, "NY",PI[ playerid ][ pNY ]);
+			INI_WriteInt( File, "SigurnosniNew",PI[ playerid ][ pSigurnosniNew ]);
+			INI_WriteInt( File, "Injekcija",PI[ playerid ][ pInjekcija ]);
+			INI_WriteInt( File, "Kokain",PI[ playerid ][ pKokain ]);
+			INI_WriteInt( File, "Heroin",PI[ playerid ][ pHeroin ]);
+			INI_WriteInt( File, "Weed",PI[ playerid ][ pWeed ]);
+			INI_WriteInt( File, "Ectasy",PI[ playerid ][ pEctasy ]);
+			INI_WriteInt( File, "KaznaWarn",PI[ playerid ][ pKaznaWarn ]);
+			INI_WriteInt( File, "Crack",PI[ playerid ][ pCrack ]);
+			INI_WriteInt( File, "WExists",PI[ playerid ][ pWExists ]);
+	        INI_WriteFloat(File,"WX",PI[ playerid ][ pWX ]);
+	        INI_WriteFloat(File,"WY",PI[ playerid ][ pWY ]);
+	        INI_WriteFloat(File,"WZ",PI[ playerid ][ pWZ ]);
+	        INI_WriteInt( File, "WVW",PI[ playerid ][ pWVW ]);
+	        INI_WriteInt( File, "WInt",PI[ playerid ][ pWInt ]);
+	        INI_WriteInt( File, "WValue",PI[ playerid ][ pWValue ]);
+	        INI_WriteInt( File, "WObject",PI[ playerid ][ pWObject ]);
+	        INI_WriteInt( File, "WTimer",PI[ playerid ][ pWTimer ]);
+	        INI_WriteInt( File, "WSeeds",PI[ playerid ][ pWSeeds ]);
+			INI_WriteInt( File, "NajviseOnline",PI[ playerid ][ pNajviseOnline ]);
+			INI_WriteInt( File, "Donator",PI[ playerid ][ pDonator ]);
+			INI_WriteInt( File, "RChan",PI[ playerid ][ pRChan ]);
+			INI_WriteInt( File, "NewRadio",PI[ playerid ][ pNewRadio ]);
+			INI_WriteInt( File, "RAdmin",PI[ playerid ][ pRAdmin ]);
+			INI_WriteInt( File, "Hangar",PI[ playerid ][ pHangar ]);
+			INI_WriteInt( File, "Kaznjen",PI[ playerid ][ pKaznjen ]);
+			INI_WriteInt( File, "TogPhone",PI[ playerid ][ pTogPhone ]);
+			INI_WriteInt( File, "TogCD",PI[ playerid ][ pTogCD ]);
+			INI_WriteInt( File, "MobVrsta",PI[ playerid ][ pMobVrsta ]);
+			INI_WriteInt( File, "MP3",PI[ playerid ][ pMP3 ]);
+			INI_WriteInt( File, "PP",PI[ playerid ][ pPP ]);
+			INI_WriteInt( File, "TogWarns",PI[ playerid ][ pTogWarns ]);
+			INI_WriteInt( File, "PitanjeID",PI[ playerid ][ pPitanjeID ]);
+			INI_WriteString(File,"PitanjeText",PI[ playerid ][ pPitanjeText ]);
+			INI_WriteInt( File, "Meso",PI[ playerid ][ pMeso ]);
+			INI_WriteInt( File, "Vozilo4",PI[ playerid ][ pVozilo4 ]);
+			INI_WriteInt( File, "Slot4",PI[ playerid ][ pSlot4 ]);
+			INI_WriteFloat(File,"CHP",PI[ playerid ][ pCHP ]);
+			INI_WriteFloat(File,"CArmour",PI[ playerid ][ pCArmour ]);
+			INI_WriteInt( File, "Drzava",PI[ playerid ][ pDrzava ]);
+			INI_WriteInt( File, "Boje",PI[ playerid ][ pBoje ]);
+	    	INI_Close(File);
+	    }
+	}
+    return true;
+}
+// ========================================================================== //
+_callback: OcitajKorisnika(playerid,name[],value[])
+{
+    INI_Int( "Password",PI[ playerid ][ pPassword ]);
+    INI_Int( "Cash",PI[ playerid ][ pCash ]);
+    INI_Int( "Admin",PI[ playerid ][ pAdmin ]);
+    INI_Int( "Level",PI[ playerid ][ pLevel ]);
+    INI_Int( "Skin",PI[ playerid ][ pSkin ]);
+    INI_Int( "Reg",PI[ playerid ][ pReg ]);
+    INI_Int( "Member",PI[ playerid ][ pMember ]);
+    INI_Int( "Leader",PI[ playerid ][ pLeader  ]);
+    INI_Int( "Godine",PI[ playerid ][ pGodine ]);
+    INI_Int( "Pol",PI[ playerid ][ pPol ]);
+    INI_String("Mail",PI[ playerid ][ pMail],64);
+    INI_Int( "GameMaster",PI[ playerid ][ pGameMaster ]);
+    INI_Int( "Exp",PI[ playerid ][ pExp ]);
+	INI_Int( "Plata",PI[ playerid ][ pPlata ]);
+	INI_Int( "Account",PI[ playerid ][ pAccount ]);
+	INI_Int( "Sati",PI[ playerid ][ pSati ]);
+	INI_Int( "Otkaz",PI[ playerid ][ pOtkaz ]);
+	INI_Int( "PlataPoen",PI[ playerid ][ pPlataPoen ]);
+	INI_Int( "KljucKuce",PI[ playerid ][ pKljucKuce ]);
+	INI_Int( "KljucImanja",PI[ playerid ][ pKljucImanja ]);
+	INI_Int( "KljucStana",PI[ playerid ][ pKljucStana ]);
+	INI_Int( "KljucFirme",PI[ playerid ][ pKljucFirme ]);
+	INI_Int( "Jailed",PI[ playerid ][ pJailed ]);
+	INI_Int( "JailTime",PI[ playerid ][ pJailTime ]);
+ 	INI_Int( "BorbeniStil",PI[ playerid ][ pBorbeniStil ]);
+	INI_Int( "GunDozvola",PI[ playerid ][ pGunDozvola ]);
+	INI_Int( "Cigare",PI[ playerid ][ pCigare ]);
+	INI_Int( "Upaljac",PI[ playerid ][ pUpaljac ]);
+	INI_Int( "Kanap",PI[ playerid ][ pKanap ]);
+	INI_Int( "Naocare",PI[ playerid ][ pNaocare ]);
+	INI_Int( "KolaDoz",PI[ playerid ][ pKolaDoz ]);
+	INI_Int( "FlyDoz",PI[ playerid ][ pFlyDoz ]);
+	INI_Int( "BrodDoz",PI[ playerid ][ pBrodDoz ]);
+	INI_Int( "Zlocin",PI[ playerid ][ pZlocin ]);
+	INI_Int( "Marama",PI[ playerid ][ pMarama ]);
+	INI_Int( "Sat",PI[ playerid ][ pSat ]);
+	INI_Int( "Kacket",PI[ playerid ][ pKacket ]);
+	INI_Int( "LottoNr1",PI[ playerid ][ pLottoNr1 ]);
+	INI_Int( "LottoNr2",PI[ playerid ][ pLottoNr2 ]);
+	INI_Int( "LottoNr3",PI[ playerid ][ pLottoNr3 ]);
+	INI_Int( "LottoNr4",PI[ playerid ][ pLottoNr4 ]);
+	INI_Int( "LottoNr5",PI[ playerid ][ pLottoNr5 ]);
+	INI_Int( "LottoNr6",PI[ playerid ][ pLottoNr6 ]);
+	INI_Int( "LottoNr7",PI[ playerid ][ pLottoNr7 ]);
+	INI_Int( "Kazna",PI[ playerid ][ pKazna ]);
+	INI_Int( "Pasos",PI[ playerid ][ pPasos ]);
+	INI_Int( "Imenik",PI[ playerid ][ pImenik ]);
+	INI_Int( "Mobilni",PI[ playerid ][ pMobilni ]);
+	INI_Int( "MobKredit",PI[ playerid ][ pMobKredit ]);
+	INI_Int( "Kills",PI[ playerid ][ pKills ]);
+	INI_Int( "Deaths",PI[ playerid ][ pDeaths ]);
+	INI_Int( "GM",PI[ playerid ][ pVIP ]);
+	INI_Int( "Job",PI[ playerid ][ pJob  ]);
+	INI_Int( "PinKod",PI[ playerid ][ pPinKod ]);
+	INI_Int( "Drugs",PI[ playerid ][ pDrugs ]);
+	INI_Int( "Vozilo1",PI[ playerid ][ pVozilo1 ]);
+	INI_Int( "Vozilo2",PI[ playerid ][ pVozilo2 ]);
+	INI_Int( "Vozilo3",PI[ playerid ][ pVozilo3 ]);
+	INI_Int( "GKartica",PI[ playerid ][ pGKartica ]);
+	INI_Int( "SpawnChange",PI[ playerid ][ pSpawnChange ]);
+	INI_Int( "KljucGaraze",PI[ playerid ][ pKljucGaraze ]);
+    INI_Int( "KljucTrafike",PI[ playerid ][ pKljucTrafike ]);
+    INI_Int( "Zlato",PI[ playerid ][ pZlato ]);
+    INI_Int( "Alat",PI[ playerid ][ pAlat ]);
+    INI_Int( "Poklon",PI[ playerid ][ pPoklon ]);
+    INI_Int( "Lek",PI[ playerid ][ pLek ]);
+    INI_Int( "Radio",PI[ playerid ][ pRadio ]);
+    INI_Int( "Bolest",PI[ playerid ][ pBolest ]);
+    INI_Int( "Code",PI[ playerid ][ pCode ]);
+    INI_Int( "KazinoNr",PI[ playerid ][ pKazinoNr ]);
+    INI_Int( "ZadnjiY",PI[ playerid ][ pZadnjiY ]);
+	INI_Int( "ZadnjiM",PI[ playerid ][ pZadnjiM ]);
+	INI_Int( "ZadnjiD",PI[ playerid ][ pZadnjiD ]);
+	INI_Int( "Arrested",PI[ playerid ][ pArrested ]);
+	INI_Int( "Rank",PI[ playerid ][ pRank ]);
+	INI_Int( "Gorivo",PI[ playerid ][ pGorivo ]);
+	INI_Int( "InvWeapon",PI[ playerid ][ pInvWeapon ]);
+	INI_Int( "InvAmmo",PI[ playerid ][ pInvAmmo ]);
+	INI_Int( "Mats",PI[ playerid ][ pMats ]);
+	INI_Int( "Warns",PI[ playerid ][ pWarns ]);
+	INI_Int( "Kosa",PI[ playerid ][ pKosa ]);
+	INI_Int( "Snaga",PI[ playerid ][ pSnaga ]);
+	INI_Int( "Inteligencija",PI[ playerid ][ pInteligencija ]);
+	INI_Int( "Spretnost",PI[ playerid ][ pSpretnost ]);
+	INI_Int( "GPS",PI[ playerid ][ pGPS ]);
+	INI_Int( "Torba",PI[ playerid ][ pTorba ]);
+	INI_Int( "Racunar",PI[ playerid ][ pRacunar ]);
+	INI_Int( "Hleb",PI[ playerid ][ pHleb ]);
+	INI_Int( "Pizza",PI[ playerid ][ pPizza ]);
+	INI_Int( "Kola",PI[ playerid ][ pKola ]);
+	INI_Int( "Mleko",PI[ playerid ][ pMleko ]);
+	INI_Int( "Sendvic",PI[ playerid ][ pSendvic ]);
+	INI_Int( "Promoter",PI[ playerid ][ pPromoter ]);
+	INI_Int( "BankKredit",PI[ playerid ][ pBankKredit ]);
+	INI_Int( "Ipovana",PI[ playerid ][ pIpovana ]);
+	INI_Int( "Wanted",PI[ playerid ][ pWanted ]);
+	INI_Int( "LTA",PI[ playerid ][ pLTA ]);
+	INI_Int( "Suspend",PI[ playerid ][ pSuspend ]);
+	INI_Int( "IJob",PI[ playerid ][ pIJob ]);
+	INI_Int( "Kaciga",PI[ playerid ][ pKaciga ]);
+	INI_Int( "MemberEx",PI[ playerid ][ pMemberEx ]);
+	INI_Int( "SkinEx",PI[ playerid ][ pSkinEx ]);
+	INI_Int( "LeaderEx",PI[ playerid ][ pLeaderEx ]);
+	INI_Int( "FZKills",PI[ playerid ][ pFZKills ]);
+	INI_Int( "FZDeaths",PI[ playerid ][ pFZDeaths ]);
+	INI_Int( "VIPDan",PI[ playerid ][ pVIPDan ]);
+	INI_Int( "VIPMesec",PI[ playerid ][ pVIPMesec ]);
+	INI_Int( "VIPGodina",PI[ playerid ][ pVIPGodina ]);
+	INI_Int( "Ogrlice",PI[ playerid ][ pOgrlice ]);
+	INI_Int( "Slike",PI[ playerid ][ pSlike ]);
+	INI_Int( "Mute",PI[ playerid ][ pMute ]);
+	INI_Int( "VMute",PI[ playerid ][ pVMute ]);
+	INI_Int( "Novcanik",PI[ playerid ][ pNovcanik ]);
+	INI_Int( "RPP",PI[ playerid ][ pRPP ]);
+	INI_Int( "Oglasnik",PI[ playerid ][ pOglasnik ]);
+	INI_Int( "Ribe",PI[ playerid ][ pRibe ]);
+	INI_Int( "Swat",PI[ playerid ][ pSwat ]);
+	INI_Int( "Kruska",PI[ playerid ][ pKruska ]);
+	INI_Int( "Jabuka",PI[ playerid ][ pJabuka ]);
+	INI_Int( "Sljiva",PI[ playerid ][ pSljiva ]);
+	INI_Int( "DrvoKruska",PI[ playerid ][ pDrvoKruska ]);
+	INI_Int( "DrvoJabuka",PI[ playerid ][ pDrvoJabuka ]);
+	INI_Int( "DrvoSljiva",PI[ playerid ][ pDrvoSljiva ]);
+	INI_Int( "KontejnerVreme",PI[ playerid ][ KontejnerVreme ]);
+	INI_Int( "GrebGr",PI[ playerid ][ pGrebGr ]);
+	INI_Int( "Klesta",PI[ playerid ][ pKlesta ]);
+	INI_Int( "Kartica",PI[ playerid ][ pKartica ]);
+	INI_Int( "Sraf",PI[ playerid ][ pSraf ]);
+	INI_Float("PosX",PI[ playerid ][ pPosX ]);
+	INI_Float("PosY",PI[ playerid ][ pPosY ]);
+	INI_Float("PosZ",PI[ playerid ][ pPosZ ]);
+	INI_Float("PosAngle",PI[ playerid ][ pPosAngle ]);
+	INI_Int( "PosVW",PI[ playerid ][ pPosVW ]);
+	INI_Int( "PosInt",PI[ playerid ][ pPosInt ]);
+	INI_Int( "PosUsao",PI[ playerid ][ pPosUsao ]);
+	INI_Int( "ASlot",PI[ playerid ][ pASlot ]);
+	INI_Int( "SSlot",PI[ playerid ][ pSSlot ]);
+	INI_Int( "Gun1",PI[ playerid ][ pGun1 ]);
+	INI_Int( "Gun2",PI[ playerid ][ pGun2 ]);
+	INI_Int( "Gun3",PI[ playerid ][ pGun3 ]);
+	INI_Int( "Gun4",PI[ playerid ][ pGun4 ]);
+	INI_Int( "Ammo1",PI[ playerid ][ pAmmo1 ]);
+	INI_Int( "Ammo2",PI[ playerid ][ pAmmo2 ]);
+	INI_Int( "Ammo3",PI[ playerid ][ pAmmo3 ]);
+	INI_Int( "Ammo4",PI[ playerid ][ pAmmo4 ]);
+	INI_Int( "Crash",PI[ playerid ][ pCrash ]);
+	INI_Int( "KljucVikendice",PI[ playerid ][ pKljucVikendice ]);
+	INI_Int( "Penzija",PI[ playerid ][ pPenzija ]);
+	INI_Int( "Married",PI[ playerid ][ pMarried ]);
+	INI_String("MarriedTo",PI[ playerid ][ pMarriedTo],64);
+	INI_Int( "Reaction",PI[ playerid ][ pReaction ]);
+	INI_Int( "MSlot",PI[ playerid ][ pMSlot ]);
+	INI_Int( "Akcenat",PI[ playerid ][ pAkcenat ]);
+	INI_Int( "OE",PI[ playerid ][ pOE ]);
+	INI_Int( "GChat",PI[ playerid ][ pGChat ]);
+	INI_Int( "Zica",PI[ playerid ][ pZica ]);
+	INI_Int( "Ugovor",PI[ playerid ][ pUgovor ]);
+	INI_Int( "Sigurnosni",PI[ playerid ][ pSigurnosni ]);
+	INI_Int( "Kofer",PI[ playerid ][ pKofer ]);
+	INI_Int( "SkillATM",PI[ playerid ][ pSkillATM ]);
+	INI_Int( "SkillPilot",PI[ playerid ][ pSkillPilot ]);
+	INI_Int( "SkillKamiondzija",PI[ playerid ][ pSkillKamiondzija ]);
+	INI_Int( "Robbing",PI[ playerid ][ pRobbing ]);
+	INI_Int( "JackPot",PI[ playerid ][ pJackPot ]);
+	INI_Int( "KamionDoz",PI[ playerid ][ pKamionDoz ]);
+	INI_Int( "MotorDoz",PI[ playerid ][ pMotorDoz ]);
+	INI_Int( "FirmaUsao",PI[ playerid ][ pFirmaUsao ]);
+	INI_Int( "YouTuber",PI[ playerid ][ pYouTuber ]);
+	INI_Int( "jasenkoRank",PI[ playerid ][ pjasenkoRank ]);
+	INI_Int( "Security",PI[ playerid ][ pSecurity ]);
+	INI_Int( "Vozac",PI[ playerid ][ pVozac ]);
+	INI_Int( "Gradonacelnik",PI[ playerid ][ pGradonacelnik ]);
+	INI_Int( "DJ",PI[ playerid ][ pDJ ]);
+	INI_Int( "InvWeapon1",PI[ playerid ][ pInvWeapon1 ]);
+	INI_Int( "InvAmmo1",PI[ playerid ][ pInvAmmo1 ]);
+	INI_Int( "InvWeapon2",PI[ playerid ][ pInvWeapon2 ]);
+	INI_Int( "InvAmmo2",PI[ playerid ][ pInvAmmo2 ]);
+	INI_Int( "NY",PI[ playerid ][ pNY ]);
+	INI_Int( "SigurnosniNew",PI[ playerid ][ pSigurnosniNew ]);
+	INI_Int( "Injekcija",PI[ playerid ][ pInjekcija ]);
+	INI_Int( "Kokain",PI[ playerid ][ pKokain ]);
+	INI_Int( "Heroin",PI[ playerid ][ pHeroin ]);
+	INI_Int( "Weed",PI[ playerid ][ pWeed ]);
+	INI_Int( "Ectasy",PI[ playerid ][ pEctasy ]);
+	INI_Int( "KaznaWarn",PI[ playerid ][ pKaznaWarn ]);
+	INI_Int( "Crack",PI[ playerid ][ pCrack ]);
+	INI_Int( "WExists",PI[ playerid ][ pWExists ]);
+ 	INI_Float( "WX",PI[ playerid ][ pWX ]);
+  	INI_Float( "WY",PI[ playerid ][ pWY ]);
+   	INI_Float( "WZ",PI[ playerid ][ pWZ ]);
+    INI_Int( "WVW",PI[ playerid ][ pWVW ]);
+    INI_Int( "WInt",PI[ playerid ][ pWInt ]);
+    INI_Int( "WValue",PI[ playerid ][ pWValue ]);
+    INI_Int( "WObject",PI[ playerid ][ pWObject ]);
+    INI_Int( "WTimer",PI[ playerid ][ pWTimer ]);
+    INI_Int( "WSeeds",PI[ playerid ][ pWSeeds ]);
+	INI_Int( "NajviseOnline",PI[ playerid ][ pNajviseOnline ]);
+	INI_Int( "Donator",PI[ playerid ][ pDonator ]);
+	INI_Int( "RChan",PI[ playerid ][ pRChan ]);
+	INI_Int( "NewRadio",PI[ playerid ][ pNewRadio ]);
+	INI_Int( "RAdmin",PI[ playerid ][ pRAdmin ]);
+	INI_Int( "Hangar",PI[ playerid ][ pHangar ]);
+	INI_Int( "Kaznjen",PI[ playerid ][ pKaznjen ]);
+	INI_Int( "TogPhone",PI[ playerid ][ pTogPhone ]);
+	INI_Int( "TogCD",PI[ playerid ][ pTogCD ]);
+	INI_Int( "MobVrsta",PI[ playerid ][ pMobVrsta ]);
+	INI_Int( "MP3",PI[ playerid ][ pMP3 ]);
+	INI_Int( "PP",PI[ playerid ][ pPP ]);
+	INI_Int( "TogWarns",PI[ playerid ][ pTogWarns ]);
+	INI_Int( "PitanjeID",PI[ playerid ][ pPitanjeID ]);
+	INI_String("PitanjeText",PI[ playerid ][ pPitanjeText],128);
+	INI_Int( "Meso",PI[ playerid ][ pMeso ]);
+	INI_Int( "Vozilo4",PI[ playerid ][ pVozilo4 ]);
+	INI_Int( "Slot4",PI[ playerid ][ pSlot4 ]);
+	INI_Float("CHP",PI[ playerid ][ pCHP ]);
+	INI_Float("CArmour",PI[ playerid ][ pCArmour ]);
+	INI_Int( "Drzava",PI[ playerid ][ pDrzava ]);
+	INI_Int( "Boje",PI[ playerid ][ pBoje ]);
+    return true;
+}
+// ========================================================================== //
+stock udb_hash(buf[])
+{
+    new length=strlen(buf);
+    new s1 = 1;
+    new s2 = 0;
+    new n;
+    for (n=0; n<length; n++)
+    {
+       s1 = (s1 + buf[n]) % 65521;
+       s2 = (s2 + s1)     % 65521;
+    }
+    return (s2 << 16) + s1;
+}
+// ========================================================================== //
+stock UserPath(playerid) {
+new string[128],playername[MPN];
+GetPlayerName(playerid,playername,sizeof(playername));
+format(string,sizeof(string),Fajl_Igraci,playername);
+return string; }
+// ========================================================================== //
+stock PreloadAnimLib(playerid, animlib[]) {
+ApplyAnimation(playerid,animlib,"null",0.0,0,0,0,0,0); }
+// ========================================================================== //
+OnePlayAnim(playerid,animlib[],animname[], Float:Brzina, looping, lockx, locky, lockz, lp) {
+ApplyAnimation(playerid, animlib, animname, Brzina, looping, lockx, locky, lockz, lp); }
+// ========================================================================== //
+BackAnim(playerid,animlib[],animname[], Float:Brzina, looping, lockx, locky, lockz, lp, animback) {
+ApplyAnimation(playerid, animlib, animname, Brzina, looping, lockx, locky, lockz, lp, animback); }
+// ========================================================================== //
+LoopingAnim(playerid,animlib[],animname[], Float:Brzina, looping, lockx, locky, lockz, lp) {
+ApplyAnimation(playerid, animlib, animname, Brzina, looping, lockx, locky, lockz, lp); }
+// ========================================================================== //
+StopLoopingAnim(playerid) {
+ApplyAnimation(playerid, "CARRY", "crry_prtial", 4.0, 0, 0, 0, 0, 0); }
+// ========================================================================== //
+IsKeyJustDown(key, newkeys, oldkeys) {
+if( (newkeys & key) && !(oldkeys & key)) return true;
+return false; }
+// ========================================================================== //
+IsNumeric(const string[]) {
+for (new i = 0, j = strlen(string); i < j; i++) {
+if (string[ i ] > '9' || string[ i ] < '0') return false; }
+return true; }
+// ========================================================================== //
+_callback: ACKick(playerid, string[])
+{
+	if( acspam[ playerid ] == 1) return true;
+	acspam[ playerid ] = 1;
+ 	format(globalstring, sizeof(globalstring), "ANTICHEAT | %s je kickovan sa servera. Razlog: {FFFFFF}%s", GetName( playerid ), string);
+	AdminPoruka(SVETLOCRVENA, globalstring);
+    new adminima[300];
+	format(adminima,300,"ANTICHEAT | %s je kickovan zbog '%s'!",GetName( playerid ),string);
+	ACLog(adminima);
+	SetPlayerInterior(playerid, 6);
+	Morelli_SetPlayerPos(playerid, 264.836273, 77.388267, 1001.039062);
+	SetPlayerFacingAngle(playerid, 270.874633);
+	new playersip[100];
+	GetPlayerIp(playerid,playersip,sizeof(playersip));
+	new krk1[500];
+ 	format(krk1,500,"{FFFFFF}- Nick: %s\n- IP: %s\n\nKickovani ste sa servera zbog '%s'.\nAko mislite da je ovo neki bug\nili greska, postavite ovo na nas forum:\nwww.oe-rpg.net",GetNameEx(playerid),playersip,string);
+ 	SPD(playerid, 19999, DSM, "{D1345B}Server Security - OE:ACheat", krk1, "OK", "" );
+	TogglePlayerControllable( playerid, 0 );
+	SetCameraBehindPlayer( playerid );
+	ClearChatbox(playerid, 40);
+	SS[ssKikovi]++;
+	SacuvajStatistiku();
+	lz_Kick(playerid, string);
+	return true;
+}
+// ========================================================================== //
+_callback: ACBan(playerid, string[])
+{
+    if( acspam[ playerid ] == 1) return true;
+	acspam[ playerid ] = 1;
+ 	format(globalstring, sizeof(globalstring), "ANTICHEAT | %s je banovan sa servera. Razlog: {FFFFFF}%s", GetName( playerid ), string);
+	AdminPoruka(SVETLOCRVENA, globalstring);
+    new adminima[300];
+	format(adminima,300,"ANTICHEAT | %s je banovan zbog '%s'!",GetName( playerid ),string);
+	ACLog(adminima);
+	SetPlayerInterior(playerid, 6);
+	Morelli_SetPlayerPos(playerid, 264.836273, 77.388267, 1001.039062);
+	SetPlayerFacingAngle(playerid, 270.874633);
+	new playersip[100];
+	GetPlayerIp( playerid,playersip,sizeof(playersip));
+	new krk1[500];
+ 	format(krk1,500,"{FFFFFF}- Nick: %s\n- IP: %s\n\nBanovani ste sa servera zbog '%s'.\nAko mislite da je ovo neki bug\nili greska, postavite ovo na nas forum:\nwww.oe-rpg.net",GetNameEx(playerid),playersip,string);
+ 	SPD(playerid, 19999, DSM, "{D1345B}Server Security - OE:ACheat", krk1, "OK", "" );
+	TogglePlayerControllable( playerid, 0 );
+	SetCameraBehindPlayer( playerid );
+	new ddd[128];
+	GetPlayerName( playerid, ddd, sizeof(ddd));
+	new banfile[64];
+	format(banfile,64,BAN_FOLDER,ddd);
+	new File:ban = fopen(banfile, io_write);
+	fwrite(ban, "|== ON-BANNED ==|\n" );
+	new var[64];
+	format(var,64,"| AntiCheat |\n" );
+	fwrite(ban,var);
+	new var1[128];
+	format(var1,128,"| Razlog = %s |\n", string);
+	fwrite(ban,var1);
+	fclose(ban);
+	ClearChatbox(playerid, 40);
+	SS[ssBanovi]++;
+	SacuvajStatistiku();
+	lz_Ban(playerid, string);
+	return true;
+}
+// ========================================================================== //
+stock lz_AddVehicleComponent(vehicleid, id)
+{
+    AddVehicleComponent( vehicleid, id );
+}
+// ========================================================================== //
+stock Kickovanje(id, reason[])
+{
+	SendClientMessage( id, -1, reason);
+	SetTimerEx("TrueKick", 150, false, "d", id);
+	return 1;
+}
+// ========================================================================== //
+stock lz_Kick2(playerid)
+{
+    SetTimerEx("TrueKick", 100, false, "i", playerid);
+    GameTextForPlayer( playerid, "~r~Kicked", 60000, 4);
+    TogglePlayerControllable( playerid, 0 );
+}
+// ========================================================================== //
+stock lz_Kick(playerid, razlog[])
+{
+	new mrk[256];
+	format(mrk,128,"Kikovan je igrac %s s razlogom {FFFFFF}'%s'", GetName( playerid ), razlog);
+	PosaljiKickLog(0xDC143CAA,mrk,1);
+    SetTimerEx("TrueKick", 100, false, "i", playerid);
+    TogglePlayerControllable( playerid, 0 );
+}
+// ========================================================================== //
+stock lz_Ban(playerid, razlog[])
+{
+	new mrk[256];
+	format(mrk,128,"Banovan je igrac %s s razlogom {FFFFFF}'%s'", GetName( playerid ), razlog);
+	PosaljiKickLog(0xDC143CAA,mrk,1);
+    SetTimerEx("TrueBan", 100, false, "i", playerid);
+    GameTextForPlayer( playerid, "~r~Banned", 60000, 4);
+    TogglePlayerControllable( playerid, 0 );
+}
+// ========================================================================== //
+/*
+					=== OLD VERSION - WORLD GAMERS ===
+
+Â» Novi InGame i Login/Register textdraw's!
+Â» Popravljeno cuvanje Admina/GameMastera/Promotera!
+Â» Izbaceno kikovanje zbog previsokog pinga!
+Â» Novo oruzje u GunShopu!
+Â» Izbacen system skillova oruzja!
+Â» Izbacena zavisnost od droge!
+Â» Porez na luksuz izbacen!
+Â» Popravljena komanda /napravifirmu i /setstats!
+Â» Popravljene teritorije!
+Â» Veci dobitak na lottu!
+Â» Komanda /gpsmenu prebacena u /gps!
+Â» Ubacen zajednicki hangar za bande i mafije!
+Â» Dodan YouTuber rank!
+Â» Nova mappa VineWood znaka!
+Â» Pljackati se moze iz prvog pokusaja!
+Â» Ubacen fixovan JunkBuster anticheat(ovaj u skripti se ne koristi) by Ramche!
+Â» Posao pilot prebacen u Los Santos(Beograd) i nove rute!
+Â» Posao Mehanicar prebacen na drugo mesto u Los Santosu(Beogradu)!
+Â» Yakuza umjesto Mexican Mafie!
+Â» Nova vozila u sve organizacije dodana!
+Â» Popravljen ulaz/izlaz iz garaze!
+Â» Nova lokacije organizacije Ballas!
+Â» Nova lokacija organizacije Los Surenos 13!
+Â» Izbaceno sporo trcanje!
+Â» Novo mesto za kupovanje alata u Los Santosu(Beogradu) Â» /gps!
+Â» Ubacen system gradonacelnika!
+Â» Helikopteri,motori dodani za Rusku Mafiu i Yakuzu!
+Â» Izbacen nitro system!
+Â» Ubacen DeeJay rank!
+Â» Popravljen bug sa kreiranjem trafike,jukeboxa,atma!
+Â» Uljepsan ulaz/izlaz za sve objekte(crni td. koji polako nestaje)! 'IntBlack'
+Â» Popravljena komanda /toghud
+Â» Nove komande /avozilo, /gmvozilo (by Muma i jasenko)!
+Â» Ubacene oruzaonice za sve organizacije (by Marko R. i jasenko)!
+Â» Ubacena komanda za Vlasnika - /plate! (by Mr.Toretto i jasenko)!
+Â» Maximalno se moze dignuti 2,000,000$ kredita sa level 15!
+Â» Dodana komanda /vipmenu
+Â» Novi posao - 'Drvoseca'
+Â» Sredjana komanda u birou - /poslovi!
+Â» Admin help cmd prebacene u dialog!
+Â» Supporter preimenovan u GameMaster!
+Â» /e chat za GameMastere prebacen u /ga!
+Â» Povecan dobitak matsa i droge kada prevozite/kosite!
+Â» Izbaceno Vlasnik_1, Vlasnik_2 za Vlasnike!
+Â» Event system potpuno izmenjen (Credits: Nelson)!
+Â» Izbacena radnja iz Zagreba i Sarajeva!
+Â» I jos pun kurac toga bajo moj!
+
+================================================================================
+					=== NEW VERSION - Dubai===
+
+Â» Izbacen ProxDetector za ulaz/izlaz!
+Â» Sredjena komanda /mp3!
+Â» Dodani labeli upustva u Int/PD itd!
+Â» Izbacene nekorisne mappe!
+Â» Nova komanda /port!
+Â» Ubacena nova komanda za zaposljavanje - /posao (ime posla)!
+Â» Nova boja za admina - crvena!
+Â» Izbacena boja za VIPove!
+Â» Na svakih 500h igre se dobija 500,000$!
+Â» Nove stvari u OOC shopu (LevelUP, MoneyUP's)!
+Â» Viska provere za UlogovanIgrac izbacene iz svih komandi!
+Â» Izbaceni poslovi: Adira dostavljac, raznosac novina, Vatrogasac, zaprasivac!
+Â» Igracu kada ga admin jailuje izbacuje dialog list u kojem pisu pravila servera!
+Â» Nova mappa bus vozaca i nove rute!
+Â» Nova mappa i lokacija crnog trzista i berze(kod GSFa)!
+Â» Nova mappa i lokacija organizacije 'Taxi'!
+Â» Novi labeli za ulaz u sve organizacije!
+Â» Nova baza,interior i lokacija organizacije 'Russian Mafia'!
+Â» Nova mappa prodaje voca!
+Â» Dodan interior mesnice Matijevic u kojoj se moze prodavati mesto od posla lovac!
+Â» Nova mappa, lokacija, interior bolnice u Jeffersonu!
+Â» Novi tutorial, nove lokacije, novi text!
+Â» Nove komande za:
+		- /lideri (online/svi)
+		- /admini (online/svi)
+		- /gamemasteri (online/svi)
+Â» Popravljen bug sa mijesanjem dialoga sa komandom - /tunecar
+Â» Novi register textdraw i system!
+Â» Ubacen TD za admina u cosku kada je na duznosti!
+Â» Novi labeli za vozila na buy,vikendice,kuce,firme...
+Â» Izbacen surviror!
+Â» Uradjeni admin rankovi 'jasenkoRank' | komanda: /makeadminrank!
+Â» Dodani zenski skinovi na /duznost, i u organizacije!
+Â» Ubacena komanda /spawn za admin 1+!
+Â» Komanda /server kojom se upravlja serverom!
+Â» Ubacen nova banka Â» OTP BANKA!
+Â» Uradjen novi system zaposlavanja!
+Â» Izbacen XBER!
+Â» Uradjen novi GPS, nove lokacije (Samo za Beograd)!
+Â» Ubacena komanda /nalog kojom upravljate svojim akauntom!
+Â» Posao 'Pogrebnik' preimenovan u 'Grobar' i prebacen u Beograd!
+Â» Izbacen posao 'Pirotehnicar'!
+Â» Novi system kontejnera - /napravikontejner! || Ubacene sve provjere za BA!
+Â» Sistem petardi izbacen!
+Â» Novi tekst kada se daje oglas!
+Â» Sada se auto moze ponuditi za 1$!
+Â» Izbaceno 5-6 nekorisnih mappa, smanjen lag!
+Â» Dodani novi labeli za poslove / Updatuju se kada se poveca plata tog posla!
+Â» Updateovan plugin - streamer!
+Â» Dodana 3 tipa kontejnera - mali / srednji / veliki!
+Â» Ne potrebne stvari dodati u pvarint da smanji proces .amx (uradjeno) <!> // Boky
+Â» Izmenio sam cc cmd, da brise igracima koji nisu na duznosti(admin) <!> // Boky
+Â» Sredio sam kameru za posao uvodni Drvoseca, nece da spavna na staru poziciju, ostane onako zaledjen <!> // Boky
+Â» Smanjio tajmer na 5 sekundi da prikazuje za uvod u posao <!> // Boky
+Â» Odradio AdminDuty u admin_duty pvar i srecni_sati u pvar <!> // Boky
+Â» Izbacio sam ndupliexp i ndupliexplvl bez potrebno je <!> // Boky
+Â» Setovanje posla sam sredio za drvosecu <!> // Boky
+Â» Mod je optimizovan 15% <!> // Boky
+Â» Ubaceni TDovi u GS preko kojih se kupuje gun!
+Â» Vozilo se moze iz prvog puta upaliti!
+Â» Finalni TDovi ubaceni( prilagodjeno za sve rezolucije )!
+Â» Posao 'dostavljac cementa' prebacen u novi posao 'dostavljac zlata'!
+Â» Novi pickupi za zaposljavanje!
+Â» Povecan limit proizvoda u firmama na (1000) bio (300)!
+
+
+
+
+ Dodati za vikend:
+
+	- ZavrÅ¡iti Å¡verc sistem za sve mafije na serveru.
+
+								 [[ Modificated by: Jasenko & Momenzi! ]]
+*/
